@@ -21,7 +21,7 @@
     <meta name="description" content="Judson Sousa Sociedade Individual de Advocacia. Mais de 25 anos de experiência jurídica em Direito Médico, Saúde, Autismo (TEA), Imobiliário, Civil e Trabalhista.">
     <meta property="og:title" content="Judson Sousa Advocacia Especializada">
     <meta property="og:description" content="Excelência técnica e atuação estratégica em liminares de saúde, defesa do consumidor e proteção patrimonial. Atendimento online e presencial.">
-    <meta property="og:image" content="https://i.postimg.cc/4Nrkpt8C/image1782250962900.jpg">
+    <meta property="og:image" content="https://judsonsousa.com.br/imgsiteadv8.webp">
     <meta property="og:type" content="website">
     
     <!-- Tailwind CSS -->
@@ -153,7 +153,7 @@
                 <nav class="hidden lg:flex items-center gap-7">
                     <a href="#inicio" class="text-sm font-medium text-slate-700 hover:text-petrol transition-colors">Início</a>
                     
-                    <!-- Dropdown de Especialidades (Páginas Dedicadas) -->
+                    <!-- Dropdown de Especialidades -->
                     <div class="relative group">
                         <a href="#atuacao" class="text-sm font-semibold text-petrol hover:text-petrolDark transition-colors inline-flex items-center gap-1.5 py-1">
                             Áreas de Atuação <i class="fas fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
@@ -325,7 +325,7 @@
         </div>
     </section>
 
-    <!-- Áreas de Atuação (Carrossel em Fileira Única com Cards Maiores) -->
+    <!-- Áreas de Atuação (Carrossel em Fileira Única com Imagens) -->
     <section id="atuacao" class="py-24 bg-surface overflow-hidden scroll-mt-24">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 fade-in-up">
@@ -335,7 +335,7 @@
                     <div class="w-16 h-1 bg-petrol mx-auto md:mx-0 rounded"></div>
                 </div>
 
-                <!-- Controles do Carrossel (Desktop e Tablet) -->
+                <!-- Controles do Carrossel -->
                 <div class="flex items-center justify-center md:justify-end gap-3">
                     <span class="text-xs text-slate-500 hidden sm:inline mr-2">Arraste ou use as setas</span>
                     <button type="button" onclick="moverCarrossel(-1)" aria-label="Área anterior" class="w-11 h-11 rounded-full bg-white border border-slate-300 text-petrolDark hover:bg-petrol hover:text-white hover:border-petrol transition-all flex items-center justify-center shadow-sm">
@@ -351,123 +351,171 @@
             <div id="areas-carousel" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-7 pb-6 cursor-grab active:cursor-grabbing select-none fade-in-up delay-100">
                 
                 <!-- 1. Direito Médico e da Saúde -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] min-h-[320px] flex-shrink-0 snap-start bg-white p-9 rounded-2xl border border-slate-200/90 shadow-sm hover:border-rose-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-petrolTint text-petrol group-hover:bg-rose-700 group-hover:text-white flex items-center justify-center mb-7 transition-all duration-300 group-hover:scale-105 shadow-sm">
-                            <i class="fas fa-heartbeat text-3xl"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Médico e da Saúde</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Defesa dos direitos de pacientes, responsabilidade civil por erros médicos e fornecimento de medicamentos pelo SUS.</p>
+                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-rose-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv1.webp" alt="Direito Médico e da Saúde" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
                     </div>
-                    <a href="saude.html" class="mt-7 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-rose-700 transition-colors">
-                        <span>Ver página de Saúde</span>
-                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                    </a>
+                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-xl bg-petrolTint text-petrol group-hover:bg-rose-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 shadow-md">
+                                <i class="fas fa-heartbeat text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Médico e da Saúde</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Defesa dos direitos de pacientes, responsabilidade civil por erros médicos e fornecimento de medicamentos pelo SUS.</p>
+                        </div>
+                        <a href="saude.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-rose-700 transition-colors">
+                            <span>Ver página de Saúde</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- 2. Planos de Saúde e Hospitais -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] min-h-[320px] flex-shrink-0 snap-start bg-white p-9 rounded-2xl border border-slate-200/90 shadow-sm hover:border-teal-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-petrolTint text-petrol group-hover:bg-teal-700 group-hover:text-white flex items-center justify-center mb-7 transition-all duration-300 group-hover:scale-105 shadow-sm">
-                            <i class="fas fa-hospital text-3xl"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Planos de Saúde e Hospitais</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Liminar contra negativas de cirurgias, próteses, home care, tratamentos oncológicos e revisão de reajustes abusivos.</p>
+                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-teal-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv2.webp" alt="Planos de Saúde e Hospitais" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
                     </div>
-                    <a href="saude.html" class="mt-7 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-teal-700 transition-colors">
-                        <span>Ver Liminares de Saúde</span>
-                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                    </a>
+                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-xl bg-petrolTint text-petrol group-hover:bg-teal-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 shadow-md">
+                                <i class="fas fa-hospital text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Planos de Saúde e Hospitais</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Liminar contra negativas de cirurgias, próteses, home care, tratamentos oncológicos e revisão de reajustes abusivos.</p>
+                        </div>
+                        <a href="saude.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-teal-700 transition-colors">
+                            <span>Ver Liminares de Saúde</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- 3. Civil e Consumidor -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] min-h-[320px] flex-shrink-0 snap-start bg-white p-9 rounded-2xl border border-slate-200/90 shadow-sm hover:border-amber-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-petrolTint text-petrol group-hover:bg-amber-700 group-hover:text-white flex items-center justify-center mb-7 transition-all duration-300 group-hover:scale-105 shadow-sm">
-                            <i class="fas fa-balance-scale-right text-3xl"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Civil e Consumidor</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Contencioso cível estratégico, execução de contratos, indenizações por danos morais e materiais e práticas abusivas.</p>
+                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-amber-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv3.webp" alt="Direito Civil e Defesa do Consumidor" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
                     </div>
-                    <a href="consumidor.html" class="mt-7 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-amber-700 transition-colors">
-                        <span>Ver página do Consumidor</span>
-                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                    </a>
+                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-xl bg-petrolTint text-petrol group-hover:bg-amber-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 shadow-md">
+                                <i class="fas fa-balance-scale-right text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Civil e Consumidor</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Contencioso cível estratégico, execução de contratos, indenizações por danos morais e materiais e práticas abusivas.</p>
+                        </div>
+                        <a href="consumidor.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-amber-700 transition-colors">
+                            <span>Ver página do Consumidor</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- 4. Direito Imobiliário -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] min-h-[320px] flex-shrink-0 snap-start bg-white p-9 rounded-2xl border border-slate-200/90 shadow-sm hover:border-slate-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-petrolTint text-petrol group-hover:bg-slate-700 group-hover:text-white flex items-center justify-center mb-7 transition-all duration-300 group-hover:scale-105 shadow-sm">
-                            <i class="fas fa-city text-3xl"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Imobiliário</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Segurança jurídica em compra e venda, distratos imobiliários, ações possessórias, locações, usucapião e regularizações.</p>
+                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-slate-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv4.webp" alt="Direito Imobiliário" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
                     </div>
-                    <a href="imobiliario.html" class="mt-7 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-slate-700 transition-colors">
-                        <span>Ver página Imobiliária</span>
-                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                    </a>
+                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-xl bg-petrolTint text-petrol group-hover:bg-slate-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 shadow-md">
+                                <i class="fas fa-city text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Imobiliário</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Segurança jurídica em compra e venda, distratos imobiliários, ações possessórias, locações, usucapião e regularizações.</p>
+                        </div>
+                        <a href="imobiliario.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-slate-700 transition-colors">
+                            <span>Ver página Imobiliária</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- 5. Direito do Autista (TEA) -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] min-h-[320px] flex-shrink-0 snap-start bg-white p-9 rounded-2xl border border-slate-200/90 shadow-sm hover:border-sky-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-petrolTint text-petrol group-hover:bg-sky-700 group-hover:text-white flex items-center justify-center mb-7 transition-all duration-300 group-hover:scale-105 shadow-sm">
-                            <i class="fas fa-puzzle-piece text-3xl"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito do Autista (TEA)</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Garantia judicial de terapias multidisciplinares (método ABA, fonoaudiologia, TO) sem limitação abusiva de sessões.</p>
+                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-sky-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv5.webp" alt="Direito do Autista (TEA)" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
                     </div>
-                    <a href="saude.html" class="mt-7 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-sky-700 transition-colors">
-                        <span>Saiba mais sobre TEA</span>
-                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                    </a>
+                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-xl bg-petrolTint text-petrol group-hover:bg-sky-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 shadow-md">
+                                <i class="fas fa-puzzle-piece text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito do Autista (TEA)</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Garantia judicial de terapias multidisciplinares (método ABA, fonoaudiologia, TO) sem limitação abusiva de sessões.</p>
+                        </div>
+                        <a href="saude.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-sky-700 transition-colors">
+                            <span>Saiba mais sobre TEA</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- 6. Direito Odontológico -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] min-h-[320px] flex-shrink-0 snap-start bg-white p-9 rounded-2xl border border-slate-200/90 shadow-sm hover:border-cyan-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-petrolTint text-petrol group-hover:bg-cyan-700 group-hover:text-white flex items-center justify-center mb-7 transition-all duration-300 group-hover:scale-105 shadow-sm">
-                            <i class="fas fa-tooth text-3xl"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Odontológico</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Ações reparatórias e análise técnica envolvendo falhas em implantes, ortodontia, próteses e harmonização facial.</p>
+                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-cyan-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv6.webp" alt="Direito Odontológico" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
                     </div>
-                    <a href="saude.html" class="mt-7 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-cyan-700 transition-colors">
-                        <span>Ver área de Saúde</span>
-                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                    </a>
+                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-xl bg-petrolTint text-petrol group-hover:bg-cyan-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 shadow-md">
+                                <i class="fas fa-tooth text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Odontológico</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Ações reparatórias e análise técnica envolvendo falhas em implantes, ortodontia, próteses e harmonização facial.</p>
+                        </div>
+                        <a href="saude.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-cyan-700 transition-colors">
+                            <span>Ver área de Saúde</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- 7. Família e Sucessões -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] min-h-[320px] flex-shrink-0 snap-start bg-white p-9 rounded-2xl border border-slate-200/90 shadow-sm hover:border-indigo-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-petrolTint text-petrol group-hover:bg-indigo-700 group-hover:text-white flex items-center justify-center mb-7 transition-all duration-300 group-hover:scale-105 shadow-sm">
-                            <i class="fas fa-users text-3xl"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Família e Sucessões</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Condução ética e sigilosa em inventários judiciais e extrajudiciais, partilha de bens, divórcios, guarda e alimentos.</p>
+                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-indigo-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv7.webp" alt="Direito de Família e Sucessões" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
                     </div>
-                    <a href="#contato" class="mt-7 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-indigo-700 transition-colors">
-                        <span>Solicitar orientação</span>
-                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                    </a>
+                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-xl bg-petrolTint text-petrol group-hover:bg-indigo-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 shadow-md">
+                                <i class="fas fa-users text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Família e Sucessões</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Condução ética e sigilosa em inventários judiciais e extrajudiciais, partilha de bens, divórcios, guarda e alimentos.</p>
+                        </div>
+                        <a href="#contato" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-indigo-700 transition-colors">
+                            <span>Solicitar orientação</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- 8. Direito Trabalhista -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] min-h-[320px] flex-shrink-0 snap-start bg-white p-9 rounded-2xl border border-slate-200/90 shadow-sm hover:border-emerald-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-petrolTint text-petrol group-hover:bg-emerald-700 group-hover:text-white flex items-center justify-center mb-7 transition-all duration-300 group-hover:scale-105 shadow-sm">
-                            <i class="fas fa-briefcase text-3xl"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Trabalhista</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Atuação técnica em reclamações trabalhistas, rescisões indiretas, reconhecimento de vínculo e verbas rescisórias.</p>
+                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-emerald-700/40 hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv8.webp" alt="Direito Trabalhista" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
                     </div>
-                    <a href="#contato" class="mt-7 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-emerald-700 transition-colors">
-                        <span>Solicitar orientação</span>
-                        <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                    </a>
+                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-xl bg-petrolTint text-petrol group-hover:bg-emerald-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 shadow-md">
+                                <i class="fas fa-briefcase text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Trabalhista</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Atuação técnica em reclamações trabalhistas, rescisões indiretas, reconhecimento de vínculo e verbas rescisórias.</p>
+                        </div>
+                        <a href="#contato" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-emerald-700 transition-colors">
+                            <span>Solicitar orientação</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
                 </div>
 
             </div>
