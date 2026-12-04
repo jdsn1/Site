@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-RMQ5HXT98P"></script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RMQ5HXT98P"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('config', 'G-RMQ5HXT98P');
     </script>
 
     <meta charset="UTF-8">
@@ -21,8 +23,9 @@
     <meta name="description" content="Judson Sousa Sociedade Individual de Advocacia. Mais de 25 anos de experiência jurídica em Direito Médico, Saúde, Autismo (TEA), Consumidor, Imobiliário, Civil e Trabalhista.">
     <meta property="og:title" content="Judson Sousa Advocacia Especializada">
     <meta property="og:description" content="Excelência técnica e atuação estratégica em liminares de saúde, defesa do consumidor e proteção patrimonial. Atendimento online e presencial.">
-    <meta property="og:image" content="https://judsonsousa.com.br/bannersite.jpg">
+    <meta property="og:image" content="https://judsonsousa.com.br/bannersite2.jpg">
     <meta property="og:type" content="website">
+    <link rel="canonical" href="https://judsonsousa.com.br/">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -57,8 +60,8 @@
     </script>
     
     <style>
-        body { background-color: #F4F6F8; color: #1E293B; }
-        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+        body { background-color: #F4F6F8; color: #1E293B; overflow-x: hidden; }
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
         .faq-icon { transition: transform 0.3s ease; }
         html { scroll-behavior: smooth; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
@@ -66,17 +69,29 @@
         #back-to-top { opacity: 0; visibility: hidden; transition: all 0.3s ease; }
         #back-to-top.show { opacity: 1; visibility: visible; }
 
-        /* Hero com Banner Editorial do Dr. Judson */
+        /* Barra sutil de progresso de leitura */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background-color: #1F3E46;
+            z-index: 60;
+            transition: width 0.08s linear;
+        }
+
+        /* Hero Editorial com bannersite2.jpg */
         .hero-editorial {
             background-color: #0E2329;
         }
         @media (min-width: 1024px) {
             .hero-editorial {
                 background-image:
-                    linear-gradient(90deg, #0E2329 0%, #0E2329 36%, rgba(14, 35, 41, 0.94) 50%, rgba(14, 35, 41, 0.35) 70%, rgba(14, 35, 41, 0.06) 100%),
-                    url('bannersite.jpg');
+                    linear-gradient(90deg, #0E2329 0%, #0E2329 36%, rgba(14, 35, 41, 0.94) 51%, rgba(14, 35, 41, 0.30) 71%, rgba(14, 35, 41, 0.04) 100%),
+                    url('bannersite2.jpg');
                 background-size: cover;
-                background-position: right center;
+                background-position: right top;
                 background-repeat: no-repeat;
             }
         }
@@ -84,7 +99,7 @@
         /* FAQ com Fundo Fixo acompanhando o Scroll */
         .faq-parallax {
             background-image:
-                linear-gradient(180deg, rgba(13, 30, 35, 0.90) 0%, rgba(19, 42, 49, 0.85) 50%, rgba(13, 30, 35, 0.92) 100%),
+                linear-gradient(180deg, rgba(13, 30, 35, 0.91) 0%, rgba(19, 42, 49, 0.86) 50%, rgba(13, 30, 35, 0.93) 100%),
                 url('imgsiteadv8.webp');
             background-size: cover;
             background-position: center;
@@ -96,22 +111,22 @@
             }
         }
 
-        /* Animações ativadas no Scroll */
+        /* Animações serenas ativadas no Scroll */
         .reveal {
             opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
         .reveal-left {
             opacity: 0;
-            transform: translateX(-28px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateX(-24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal-right {
             opacity: 0;
-            transform: translateX(28px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateX(24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.is-visible,
         .reveal-left.is-visible,
@@ -119,9 +134,9 @@
             opacity: 1;
             transform: translate(0, 0);
         }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
+        .delay-100 { transition-delay: 110ms; }
+        .delay-200 { transition-delay: 220ms; }
+        .delay-300 { transition-delay: 330ms; }
 
         .scroll-glide {
             will-change: transform, opacity;
@@ -181,15 +196,18 @@
 </head>
 <body class="antialiased selection:bg-petrol selection:text-white">
 
+    <!-- Progresso de Leitura -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- Header Institucional -->
     <header class="fixed w-full top-0 z-40 transition-all duration-300" id="main-header">
         <div class="bg-[#F8FAFC]/95 backdrop-blur-md border-b border-slate-200/90 w-full transition-all duration-300 py-3.5" id="nav-container">
-            <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="container mx-auto px-5 sm:px-6 flex justify-between items-center">
                 <a href="#inicio" class="flex items-center gap-3 group">
-                    <img src="logolosangojsescritorio.png" alt="Brasão Judson Sousa Advocacia" class="h-11 w-11 sm:h-12 sm:w-12 object-contain transition-transform duration-300 group-hover:scale-105">
+                    <img src="logolosangojsescritorio.png" alt="Brasão Judson Sousa Advocacia" class="h-10 w-10 sm:h-12 sm:w-12 object-contain transition-transform duration-300 group-hover:scale-105">
                     <div>
-                        <span class="font-serif font-bold text-base sm:text-lg tracking-widest text-petrolDark block leading-none">JUDSON SOUSA</span>
-                        <span class="text-[9px] sm:text-[10px] text-slate-500 font-semibold tracking-[0.18em] uppercase block mt-1">Sociedade Individual de Advocacia</span>
+                        <span class="font-serif font-bold text-sm sm:text-lg tracking-widest text-petrolDark block leading-none">JUDSON SOUSA</span>
+                        <span class="text-[8.5px] sm:text-[10px] text-slate-500 font-semibold tracking-[0.16em] uppercase block mt-1">Sociedade Individual de Advocacia</span>
                     </div>
                 </a>
 
@@ -239,53 +257,59 @@
                 </nav>
 
                 <!-- Ações Direita -->
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2.5">
                     <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20solicitar%20orienta%C3%A7%C3%A3o%20jur%C3%ADdica." target="_blank" onclick="rastrearContato('header_whatsapp')" class="hidden sm:flex bg-petrol hover:bg-petrolDark text-white px-5 py-2.5 rounded-md font-semibold text-sm transition-all duration-300 items-center gap-2">
                         <i class="fab fa-whatsapp text-lg"></i> Atendimento Direto
                     </a>
                     
-                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" class="lg:hidden text-petrolDark hover:text-petrol p-2 rounded-md border border-slate-300 focus:outline-none">
-                        <i class="fas fa-bars text-xl" id="mobile-menu-icon"></i>
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" class="lg:hidden text-petrolDark hover:text-petrol w-10 h-10 flex items-center justify-center rounded-md border border-slate-300 focus:outline-none">
+                        <i class="fas fa-bars text-lg" id="mobile-menu-icon"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Menu Mobile Retrátil -->
-            <div id="mobile-menu" class="hidden lg:hidden bg-[#F8FAFC] border-t border-slate-200 mt-3 px-6 pt-4 pb-5 space-y-2 shadow-lg">
-                <a href="#inicio" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-petrol border-b border-slate-200/70">Início</a>
-                <a href="#atuacao" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-petrol">Áreas de Atuação</a>
-                <div class="pl-4 pb-2 space-y-1.5 border-b border-slate-200/70">
+            <div id="mobile-menu" class="hidden lg:hidden bg-[#F8FAFC] border-t border-slate-200 mt-3 px-6 pt-4 pb-6 space-y-2 shadow-xl max-h-[82vh] overflow-y-auto">
+                <a href="#inicio" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-semibold text-slate-700 hover:text-petrol border-b border-slate-200/70">Início</a>
+                <a href="#atuacao" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-semibold text-slate-700 hover:text-petrol">Áreas de Atuação</a>
+                <div class="pl-4 pb-3 space-y-2 border-b border-slate-200/70">
                     <a href="saude.html" onclick="closeMobileMenu()" class="block py-1 text-xs font-bold text-petrol hover:text-petrolDark">
-                        <i class="fas fa-heartbeat text-rose-700 mr-1.5 w-4"></i> Direito da Saúde e Liminares
+                        <i class="fas fa-heartbeat text-rose-700 mr-2 w-4"></i> Direito da Saúde e Liminares
                     </a>
                     <a href="consumidor.html" onclick="closeMobileMenu()" class="block py-1 text-xs font-bold text-petrol hover:text-petrolDark">
-                        <i class="fas fa-balance-scale-right text-amber-700 mr-1.5 w-4"></i> Defesa do Consumidor
+                        <i class="fas fa-balance-scale-right text-amber-700 mr-2 w-4"></i> Defesa do Consumidor
                     </a>
                     <a href="imobiliario.html" onclick="closeMobileMenu()" class="block py-1 text-xs font-bold text-petrol hover:text-petrolDark">
-                        <i class="fas fa-city text-slate-700 mr-1.5 w-4"></i> Direito Imobiliário
+                        <i class="fas fa-city text-slate-700 mr-2 w-4"></i> Direito Imobiliário
                     </a>
                 </div>
-                <a href="#sobre" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-petrol border-b border-slate-200/70">A Banca</a>
-                <a href="#como-funciona" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-petrol border-b border-slate-200/70">Como Funciona</a>
-                <a href="#faq" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-petrol border-b border-slate-200/70">Dúvidas Frequentes</a>
-                <a href="#contato" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-petrol">Agendamento</a>
-                <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20solicitar%20orienta%C3%A7%C3%A3o%20jur%C3%ADdica." target="_blank" onclick="rastrearContato('mobile_menu_whatsapp'); closeMobileMenu();" class="mt-3 w-full bg-petrol hover:bg-petrolDark text-white py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2">
-                    <i class="fab fa-whatsapp text-lg"></i> Falar no WhatsApp
+                <a href="#sobre" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-semibold text-slate-700 hover:text-petrol border-b border-slate-200/70">A Banca</a>
+                <a href="#como-funciona" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-semibold text-slate-700 hover:text-petrol border-b border-slate-200/70">Como Funciona</a>
+                <a href="#faq" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-semibold text-slate-700 hover:text-petrol border-b border-slate-200/70">Dúvidas Frequentes</a>
+                <a href="#contato" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-semibold text-slate-700 hover:text-petrol">Agendamento</a>
+                <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20solicitar%20orienta%C3%A7%C3%A3o%20jur%C3%ADdica." target="_blank" onclick="rastrearContato('mobile_menu_whatsapp'); closeMobileMenu();" class="mt-3 w-full bg-petrol hover:bg-petrolDark text-white py-3.5 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-lg text-[#4ADE80]"></i> Falar no WhatsApp
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Editorial com Banner do Dr. Judson -->
-    <section id="inicio" class="hero-editorial relative pt-28 pb-16 lg:pt-40 lg:pb-28 overflow-hidden text-white">
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="max-w-2xl space-y-7 scroll-glide" id="hero-text-block">
-                <div class="flex items-center gap-3 text-slate-300 text-xs font-medium tracking-[0.2em] uppercase">
-                    <span class="w-8 h-[1px] bg-slate-400"></span>
+    <!-- Hero Editorial com bannersite2.jpg -->
+    <section id="inicio" class="hero-editorial relative pt-[68px] pb-14 lg:pt-40 lg:pb-28 overflow-hidden text-white">
+        <!-- Retrato Mobile Integrado no Topo (foco no rosto sem exibir o logo esquerdo) -->
+        <div class="lg:hidden relative w-full h-[300px] sm:h-[380px] overflow-hidden">
+            <img src="bannersite2.jpg" alt="Dr. Judson Clementino de Sousa" class="w-full h-full object-cover object-[84%_15%]">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E2329] via-[#0E2329]/25 to-transparent"></div>
+        </div>
+
+        <div class="container mx-auto px-5 sm:px-6 relative z-10 -mt-10 lg:mt-0">
+            <div class="max-w-2xl space-y-6 lg:space-y-7 scroll-glide" id="hero-text-block">
+                <div class="flex items-center gap-3 text-slate-300 text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase">
+                    <span class="w-7 h-[1px] bg-slate-400"></span>
                     <span>São Paulo/SP • Atendimento em Todo o Brasil</span>
                 </div>
                 
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.15] text-white">
+                <h1 class="font-serif text-[32px] sm:text-5xl lg:text-[54px] font-bold leading-[1.15] text-white">
                     A sua <span class="italic font-normal text-slate-200">saúde e os seus direitos</span> não podem esperar pela burocracia.
                 </h1>
                 
@@ -293,7 +317,7 @@
                     Atuação jurídica técnica em liminares de saúde, defesa do consumidor, questões imobiliárias e proteção patrimonial. Orientação clara e condução direta em cada etapa do processo.
                 </p>
                 
-                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
                     <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20solicitar%20a%20an%C3%A1lise%20do%20meu%20caso." target="_blank" onclick="rastrearContato('hero_whatsapp')" class="bg-[#F8FAFC] hover:bg-white text-petrolDark px-7 py-4 rounded-md font-semibold text-sm sm:text-base transition-all duration-300 flex items-center justify-center gap-3 shadow-md">
                         <i class="fab fa-whatsapp text-xl text-[#15803D]"></i> Falar com o Escritório
                     </a>
@@ -309,33 +333,28 @@
                     <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Online e Presencial</span>
                 </div>
             </div>
-
-            <!-- Retrato no Mobile (enquadrando o Dr. Judson à direita do banner) -->
-            <div class="mt-10 lg:hidden overflow-hidden rounded-lg border border-white/15 shadow-2xl">
-                <img src="bannersite.jpg" alt="Dr. Judson Clementino de Sousa" class="w-full h-72 sm:h-96 object-cover object-right">
-            </div>
         </div>
     </section>
 
-    <!-- Faixa de Autoridade com Contadores Animados -->
-    <div class="bg-white border-b border-slate-200 py-11 relative z-20">
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:divide-x divide-slate-200">
+    <!-- Faixa de Autoridade com Contadores Lentos -->
+    <div class="bg-white border-b border-slate-200 py-10 sm:py-12 relative z-20">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-4 md:gap-8 text-center md:divide-x divide-slate-200">
                 <div class="px-2 reveal">
                     <h4 class="text-petrolDark font-serif text-3xl lg:text-4xl font-bold mb-1">+<span class="counter" data-target="25">25</span> Anos</h4>
-                    <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">De Experiência Jurídica</p>
+                    <p class="text-slate-500 text-[11px] sm:text-xs font-medium uppercase tracking-wider">De Experiência Jurídica</p>
                 </div>
                 <div class="px-2 reveal delay-100">
                     <h4 class="text-petrolDark font-serif text-3xl lg:text-4xl font-bold mb-1">+<span class="counter" data-target="2000">2.000</span></h4>
-                    <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Casos Atuados</p>
+                    <p class="text-slate-500 text-[11px] sm:text-xs font-medium uppercase tracking-wider">Casos Atuados</p>
                 </div>
                 <div class="px-2 reveal delay-200">
                     <h4 class="text-petrolDark font-serif text-3xl lg:text-4xl font-bold mb-1">Brasil</h4>
-                    <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Atuação Nacional Digital</p>
+                    <p class="text-slate-500 text-[11px] sm:text-xs font-medium uppercase tracking-wider">Atuação Nacional Digital</p>
                 </div>
                 <div class="px-2 reveal delay-300">
                     <h4 class="text-petrolDark font-serif text-3xl lg:text-4xl font-bold mb-1">Brooklin</h4>
-                    <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Sede Física em São Paulo</p>
+                    <p class="text-slate-500 text-[11px] sm:text-xs font-medium uppercase tracking-wider">Sede Física em São Paulo</p>
                 </div>
             </div>
         </div>
@@ -343,19 +362,19 @@
 
     <!-- Pilares da Banca -->
     <section class="py-16 bg-surfaceAlt border-b border-slate-200/90 relative z-20">
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 hover:border-petrol/40 transition-colors reveal">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+                <div class="bg-white p-7 sm:p-8 rounded-lg border border-slate-200/90 hover:border-petrol/40 transition-colors reveal">
                     <span class="text-xs font-semibold tracking-widest uppercase text-petrol block mb-3">01 • Celeridade</span>
                     <h4 class="font-serif font-bold text-xl text-petrolDark mb-3">Tutelas de Urgência (Liminares)</h4>
                     <p class="text-slate-600 text-sm leading-relaxed">Atuação fundamentada para buscar medidas rápidas em negativas de cirurgias, medicamentos de alto custo, home care e terapias essenciais.</p>
                 </div>
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 hover:border-petrol/40 transition-colors reveal delay-100">
+                <div class="bg-white p-7 sm:p-8 rounded-lg border border-slate-200/90 hover:border-petrol/40 transition-colors reveal delay-100">
                     <span class="text-xs font-semibold tracking-widest uppercase text-petrol block mb-3">02 • Alcance</span>
                     <h4 class="font-serif font-bold text-xl text-petrolDark mb-3">Atendimento Online e Presencial</h4>
                     <p class="text-slate-600 text-sm leading-relaxed">Sede física no Brooklin (São Paulo/SP) aliada a processos 100% eletrônicos para atender clientes em qualquer estado com a mesma agilidade.</p>
                 </div>
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 hover:border-petrol/40 transition-colors reveal delay-200">
+                <div class="bg-white p-7 sm:p-8 rounded-lg border border-slate-200/90 hover:border-petrol/40 transition-colors reveal delay-200">
                     <span class="text-xs font-semibold tracking-widest uppercase text-petrol block mb-3">03 • Rigor Técnico</span>
                     <h4 class="font-serif font-bold text-xl text-petrolDark mb-3">Banca Especializada</h4>
                     <p class="text-slate-600 text-sm leading-relaxed">Estudo minucioso de cada demanda nas esferas da Saúde, Consumidor, Imobiliário, Civil, Família e Trabalhista, sem soluções padronizadas.</p>
@@ -365,9 +384,9 @@
     </section>
 
     <!-- Áreas de Atuação (Carrossel em Fileira Única com Imagens) -->
-    <section id="atuacao" class="py-24 bg-surface overflow-hidden scroll-mt-24">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+    <section id="atuacao" class="py-20 sm:py-24 bg-surface overflow-hidden scroll-mt-24">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-6 reveal">
                 <div class="space-y-3 text-center md:text-left">
                     <div class="inline-flex items-center gap-2.5 text-petrol text-xs font-semibold tracking-[0.2em] uppercase">
                         <span class="w-6 h-[1px] bg-petrol"></span>
@@ -389,20 +408,20 @@
             </div>
             
             <!-- Fileira Única Arrastável -->
-            <div id="areas-carousel" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-7 pb-6 cursor-grab active:cursor-grabbing select-none reveal delay-100">
+            <div id="areas-carousel" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-5 sm:gap-7 pb-6 cursor-grab active:cursor-grabbing select-none reveal delay-100">
                 
                 <!-- 1. Direito Médico e da Saúde -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-rose-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
-                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                <div class="w-[84vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-rose-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
                         <img src="imgsiteadv1.webp" alt="Direito Médico e da Saúde" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
                         <div>
-                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-rose-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
+                            <div class="-mt-7 relative z-10 w-13 h-13 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-rose-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
                                 <i class="fas fa-heartbeat text-2xl"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Médico e da Saúde</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold mb-3 text-petrolDark">Direito Médico e da Saúde</h3>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Defesa dos direitos de pacientes, responsabilidade civil por erros médicos e fornecimento de medicamentos pelo SUS.</p>
                         </div>
                         <a href="saude.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-rose-700 transition-colors">
@@ -413,17 +432,17 @@
                 </div>
 
                 <!-- 2. Planos de Saúde e Hospitais -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-teal-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
-                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                <div class="w-[84vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-teal-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
                         <img src="imgsiteadv2.webp" alt="Planos de Saúde e Hospitais" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-teal-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
                                 <i class="fas fa-hospital text-2xl"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Planos de Saúde e Hospitais</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold mb-3 text-petrolDark">Planos de Saúde e Hospitais</h3>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Liminar contra negativas de cirurgias, próteses, home care, tratamentos oncológicos e revisão de reajustes abusivos.</p>
                         </div>
                         <a href="saude.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-teal-700 transition-colors">
@@ -434,17 +453,17 @@
                 </div>
 
                 <!-- 3. Civil e Consumidor -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-amber-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
-                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                <div class="w-[84vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-amber-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
                         <img src="imgsiteadv3.webp" alt="Direito Civil e Defesa do Consumidor" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-amber-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
                                 <i class="fas fa-balance-scale-right text-2xl"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Civil e Consumidor</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold mb-3 text-petrolDark">Civil e Consumidor</h3>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Contencioso cível estratégico, execução de contratos, indenizações por danos morais e materiais e práticas abusivas.</p>
                         </div>
                         <a href="consumidor.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-amber-700 transition-colors">
@@ -455,17 +474,17 @@
                 </div>
 
                 <!-- 4. Direito Imobiliário -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-slate-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
-                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                <div class="w-[84vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-slate-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
                         <img src="imgsiteadv4.webp" alt="Direito Imobiliário" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-slate-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
                                 <i class="fas fa-city text-2xl"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Imobiliário</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold mb-3 text-petrolDark">Direito Imobiliário</h3>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Segurança jurídica em compra e venda, distratos imobiliários, ações possessórias, locações, usucapião e regularizações.</p>
                         </div>
                         <a href="imobiliario.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-slate-700 transition-colors">
@@ -476,17 +495,17 @@
                 </div>
 
                 <!-- 5. Direito do Autista (TEA) -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-sky-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
-                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                <div class="w-[84vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-sky-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
                         <img src="imgsiteadv5.webp" alt="Direito do Autista (TEA)" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-sky-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
                                 <i class="fas fa-puzzle-piece text-2xl"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito do Autista (TEA)</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold mb-3 text-petrolDark">Direito do Autista (TEA)</h3>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Garantia judicial de terapias multidisciplinares (método ABA, fonoaudiologia, TO) sem limitação abusiva de sessões.</p>
                         </div>
                         <a href="saude.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-sky-700 transition-colors">
@@ -497,17 +516,17 @@
                 </div>
 
                 <!-- 6. Direito Odontológico -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-cyan-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
-                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                <div class="w-[84vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-cyan-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
                         <img src="imgsiteadv6.webp" alt="Direito Odontológico" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-cyan-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
                                 <i class="fas fa-tooth text-2xl"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Odontológico</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold mb-3 text-petrolDark">Direito Odontológico</h3>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Ações reparatórias e análise técnica envolvendo falhas em implantes, ortodontia, próteses e harmonização facial.</p>
                         </div>
                         <a href="saude.html" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-cyan-700 transition-colors">
@@ -518,17 +537,17 @@
                 </div>
 
                 <!-- 7. Família e Sucessões -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-indigo-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
-                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                <div class="w-[84vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-indigo-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
                         <img src="imgsiteadv7.webp" alt="Direito de Família e Sucessões" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-indigo-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
                                 <i class="fas fa-users text-2xl"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Família e Sucessões</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold mb-3 text-petrolDark">Família e Sucessões</h3>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Condução ética e sigilosa em inventários judiciais e extrajudiciais, partilha de bens, divórcios, guarda e alimentos.</p>
                         </div>
                         <a href="#contato" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-indigo-700 transition-colors">
@@ -539,17 +558,17 @@
                 </div>
 
                 <!-- 8. Direito Trabalhista -->
-                <div class="w-[85vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-emerald-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
-                    <div class="relative h-48 w-full overflow-hidden bg-petrolDark">
+                <div class="w-[84vw] sm:w-[350px] lg:w-[380px] flex-shrink-0 snap-start bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-emerald-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
                         <img src="imgsiteadv8.webp" alt="Direito Trabalhista" loading="lazy" draggable="false" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/55 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <div class="p-7 pt-0 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-emerald-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
                                 <i class="fas fa-briefcase text-2xl"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold mb-3 text-petrolDark">Direito Trabalhista</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold mb-3 text-petrolDark">Direito Trabalhista</h3>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Atuação técnica em reclamações trabalhistas, rescisões indiretas, reconhecimento de vínculo e verbas rescisórias.</p>
                         </div>
                         <a href="#contato" class="mt-6 pt-4 border-t border-slate-100 inline-flex items-center justify-between text-sm font-semibold text-petrol group-hover:text-emerald-700 transition-colors">
@@ -564,14 +583,28 @@
             <div class="flex justify-center mt-2 text-slate-500 text-xs items-center gap-2">
                 <i class="fas fa-arrows-alt-h text-petrol"></i> Arraste para o lado ou clique nas setas para explorar todas as áreas
             </div>
+
+            <!-- Chamada: Não achou seu caso? -->
+            <div class="mt-10 bg-white border border-slate-200/90 rounded-lg p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 reveal">
+                <div class="space-y-1.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-petrol block">Outras Demandas Jurídicas</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-petrolDark">Não encontrou a sua situação acima?</h3>
+                    <p class="text-slate-600 text-sm max-w-2xl leading-relaxed">
+                        Cada caso possui particularidades próprias. Envie um breve relato para verificarmos se a nossa banca pode atuar na sua demanda ou indicar o melhor encaminhamento.
+                    </p>
+                </div>
+                <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20saber%20se%20atendem%20o%20meu%20caso." target="_blank" onclick="rastrearContato('areas_nao_achou_caso_whatsapp')" class="w-full md:w-auto flex-shrink-0 bg-petrol hover:bg-petrolDark text-white font-semibold px-6 py-3.5 rounded-md text-sm transition-all duration-300 inline-flex items-center justify-center gap-2.5">
+                    <i class="fab fa-whatsapp text-lg text-[#4ADE80]"></i> Consultar sobre meu caso
+                </a>
+            </div>
         </div>
     </section>
 
     <!-- Sobre a Banca e o Titular -->
-    <section id="sobre" class="py-24 bg-surfaceAlt border-t border-slate-200/90 relative overflow-hidden scroll-mt-24">
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="relative max-w-sm mx-auto lg:mx-0 reveal-left">
+    <section id="sobre" class="py-20 sm:py-24 bg-surfaceAlt border-t border-slate-200/90 relative overflow-hidden scroll-mt-24">
+        <div class="container mx-auto px-5 sm:px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="relative max-w-xs sm:max-w-sm mx-auto lg:mx-0 reveal-left">
                     <div class="absolute inset-0 border border-petrol/30 translate-x-3 translate-y-3 rounded-lg z-0"></div>
                     <img src="333680.jpg" loading="lazy" alt="Dr. Judson Clementino de Sousa" class="relative z-10 w-full aspect-[3/4] object-cover object-top rounded-lg shadow-lg">
                 </div>
@@ -582,18 +615,18 @@
                         <span>O Titular da Banca</span>
                     </div>
                     <h2 class="font-serif text-3xl lg:text-5xl font-bold text-petrolDark">Dr. Judson Sousa</h2>
-                    <p class="text-lg text-petrol border-l-2 border-petrol pl-4 font-serif italic">
+                    <p class="text-base sm:text-lg text-petrol border-l-2 border-petrol pl-4 font-serif italic">
                         Dr. Judson Clementino de Sousa — OAB/SP 162.174
                     </p>
                     
-                    <div class="space-y-4 text-slate-700 leading-relaxed text-justify">
+                    <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed text-justify">
                         <p>Com mais de 25 anos de experiência e sólida reputação na advocacia, o Dr. Judson Sousa é especialista em <strong class="text-petrolDark">Direito Médico, Hospitalar, Odontológico e da Saúde</strong>, além de possuir destacada atuação em <strong class="text-petrolDark">Defesa do Consumidor, Direito Imobiliário, Civil e Processo Civil</strong>.</p>
                         
                         <p>À frente da <strong class="text-petrolDark">Judson Sousa Sociedade Individual de Advocacia</strong>, coordena uma estrutura jurídica preparada para lidar com demandas de alta complexidade em todo o território nacional. Nosso escritório conta com atuação segmentada para atender também causas específicas de <strong class="text-petrolDark">Direito do Autista (TEA)</strong>, <strong class="text-petrolDark">Direito de Família e Sucessões</strong> e <strong class="text-petrolDark">Direito Trabalhista</strong>, garantindo que cada processo seja conduzido com rigor técnico por profissional dedicado à matéria.</p>
 
                         <p>Nosso compromisso é oferecer um atendimento ágil — tanto online quanto presencial em nossa sede em São Paulo —, protegendo a saúde, a dignidade e o patrimônio de nossos clientes.</p>
                         
-                        <ul class="space-y-3 mt-6 text-slate-800 pt-2">
+                        <ul class="space-y-3 mt-6 text-slate-800 pt-2 text-left">
                             <li class="flex items-start gap-3">
                                 <i class="fas fa-check text-petrol mt-1 text-xs"></i>
                                 <span>Especialista em Direito Médico, Hospitalar, Odontológico e da Saúde.</span>
@@ -614,9 +647,9 @@
     </section>
 
     <!-- Como Funciona o Atendimento (3 Etapas) -->
-    <section id="como-funciona" class="py-24 bg-white border-t border-slate-200/90 scroll-mt-24">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16 space-y-3 reveal">
+    <section id="como-funciona" class="py-20 sm:py-24 bg-white border-t border-slate-200/90 scroll-mt-24">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16 space-y-3 reveal">
                 <div class="inline-flex items-center gap-2.5 text-petrol text-xs font-semibold tracking-[0.2em] uppercase">
                     <span class="w-6 h-[1px] bg-petrol"></span>
                     <span>Atendimento Sem Burocracia</span>
@@ -625,8 +658,8 @@
                 <h2 class="font-serif text-3xl lg:text-5xl font-bold text-petrolDark">Como Funciona o Atendimento</h2>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                <div class="bg-surface border border-slate-200 rounded-lg p-8 reveal">
+            <div class="grid md:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto">
+                <div class="bg-surface border border-slate-200 rounded-lg p-7 sm:p-8 reveal">
                     <span class="font-serif text-4xl font-bold text-petrol/25 block mb-4">01</span>
                     <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Relato e Documentos</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">
@@ -634,7 +667,7 @@
                     </p>
                 </div>
 
-                <div class="bg-surface border border-slate-200 rounded-lg p-8 reveal delay-100">
+                <div class="bg-surface border border-slate-200 rounded-lg p-7 sm:p-8 reveal delay-100">
                     <span class="font-serif text-4xl font-bold text-petrol/25 block mb-4">02</span>
                     <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Análise Técnica Jurídica</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">
@@ -642,7 +675,7 @@
                     </p>
                 </div>
 
-                <div class="bg-surface border border-slate-200 rounded-lg p-8 reveal delay-200">
+                <div class="bg-surface border border-slate-200 rounded-lg p-7 sm:p-8 reveal delay-200">
                     <span class="font-serif text-4xl font-bold text-petrol/25 block mb-4">03</span>
                     <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Atuação Célere e Digital</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">
@@ -651,7 +684,7 @@
                 </div>
             </div>
 
-            <div class="text-center mt-12 reveal delay-200">
+            <div class="text-center mt-10 sm:mt-12 reveal delay-200">
                 <a href="#contato" class="inline-flex items-center gap-2 bg-petrol hover:bg-petrolDark text-white font-semibold px-8 py-3.5 rounded-md text-sm transition-all duration-300">
                     <i class="far fa-calendar-check"></i> Iniciar Triagem do Meu Caso
                 </a>
@@ -659,12 +692,12 @@
         </div>
     </section>
 
-    <!-- FUTURO BLOCO: AVALIAÇÕES DO GOOGLE (inserir aqui quando o Perfil da Empresa acumular avaliações reais) -->
+    <!-- FUTURO BLOCO: AVALIAÇÕES DO GOOGLE -->
 
     <!-- FAQ com Fundo Fixo acompanhando o Scroll (Parallax) -->
-    <section id="faq" class="faq-parallax py-24 scroll-mt-24 relative">
-        <div class="container mx-auto px-6 max-w-4xl relative z-10">
-            <div class="text-center mb-14 space-y-3 reveal">
+    <section id="faq" class="faq-parallax py-20 sm:py-24 scroll-mt-24 relative">
+        <div class="container mx-auto px-5 sm:px-6 max-w-4xl relative z-10">
+            <div class="text-center mb-12 sm:mb-14 space-y-3 reveal">
                 <div class="inline-flex items-center gap-2.5 text-slate-300 text-xs font-semibold tracking-[0.2em] uppercase">
                     <span class="w-6 h-[1px] bg-slate-400"></span>
                     <span>Esclarecimentos Jurídicos</span>
@@ -675,105 +708,97 @@
             </div>
             
             <div class="space-y-3 reveal delay-100">
-                <!-- Pergunta 1 -->
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">Como funciona o pedido de liminar contra o plano de saúde?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
                     </button>
                     <div class="faq-content">
-                        <div class="pb-6 text-slate-600 text-sm leading-relaxed space-y-2">
+                        <div class="pb-6 text-slate-600 text-sm leading-relaxed">
                             <p>Quando há urgência médica — como negativa de cirurgia, internação, tratamento oncológico ou medicamento de alto custo —, ingressamos com ação judicial acompanhada de pedido de <strong class="text-petrolDark">tutela de urgência (Art. 300 do CPC)</strong>. Com o laudo médico detalhado e a comprovação da recusa (ou protocolo), o pedido é submetido ao juiz para análise prioritária logo no início do processo, evitando que a demora cause danos irreversíveis ao paciente.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pergunta 2 -->
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">O plano pode negar ou limitar sessões de terapias (ABA) para autistas (TEA)?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
                     </button>
                     <div class="faq-content">
-                        <div class="pb-6 text-slate-600 text-sm leading-relaxed space-y-2">
+                        <div class="pb-6 text-slate-600 text-sm leading-relaxed">
                             <p><strong class="text-petrolDark">Não.</strong> As normas da ANS (Resolução Normativa nº 539/2022) e a jurisprudência consolidada vedam a limitação anual de sessões de psicoterapia, fonoaudiologia, terapia ocupacional e fisioterapia para pacientes com Transtorno do Espectro Autista, assegurando o método indicado pelo médico assistente — como a terapia ABA. Recusas, falta de rede credenciada ou reembolsos irrisórios podem ser questionados judicialmente.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pergunta 3 -->
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">O plano negou alegando que o tratamento não está no Rol da ANS. Há direito à cobertura?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
                     </button>
                     <div class="faq-content">
-                        <div class="pb-6 text-slate-600 text-sm leading-relaxed space-y-2">
+                        <div class="pb-6 text-slate-600 text-sm leading-relaxed">
                             <p><strong class="text-petrolDark">Pode haver, conforme análise técnica do caso.</strong> A Lei nº 14.454/2022 estabeleceu critérios para a cobertura de tratamentos fora do Rol da ANS quando existe prescrição médica fundamentada e comprovação científica de eficácia ou recomendação de órgãos técnicos reconhecidos. Por isso, a qualidade do relatório médico é decisiva para avaliar a viabilidade da ação.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pergunta 4 -->
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">O plano de saúde é obrigado a cobrir cirurgia robótica ou próteses importadas (OPME)?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
                     </button>
                     <div class="faq-content">
-                        <div class="pb-6 text-slate-600 text-sm leading-relaxed space-y-2">
+                        <div class="pb-6 text-slate-600 text-sm leading-relaxed">
                             <p><strong class="text-petrolDark">Quando há justificativa clínica fundamentada, a recusa tende a ser considerada abusiva.</strong> Havendo cobertura contratual para a doença, compete ao médico assistente — e não à operadora — indicar a técnica cirúrgica e os materiais (órteses e próteses ligadas ao ato cirúrgico) mais seguros e adequados ao quadro do paciente.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pergunta 5 -->
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">A construtora atrasou a entrega do imóvel ou preciso fazer distrato. Quais são meus direitos?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
                     </button>
                     <div class="faq-content">
-                        <div class="pb-6 text-slate-600 text-sm leading-relaxed space-y-2">
+                        <div class="pb-6 text-slate-600 text-sm leading-relaxed">
                             <p>Superado o prazo de tolerância contratual (em regra, de até 180 dias corridos), o comprador pode optar pela rescisão por culpa da construtora com restituição integral dos valores pagos corrigidos (Súmula 543 do STJ), ou manter o contrato cobrando indenização pelo período de atraso. Na desistência por iniciativa do comprador, a retenção deve respeitar os limites legais da Lei do Distrato (Lei nº 13.786/2018) e o regime do empreendimento.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pergunta 6 -->
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">Sofri negativação indevida ou fraude bancária. O banco pode ser responsabilizado?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
                     </button>
                     <div class="faq-content">
-                        <div class="pb-6 text-slate-600 text-sm leading-relaxed space-y-2">
+                        <div class="pb-6 text-slate-600 text-sm leading-relaxed">
                             <p>A inclusão indevida no SPC/Serasa por dívida inexistente ou já paga permite pedido de liminar para baixa da restrição e reparação civil. Em fraudes bancárias (como empréstimos não contratados ou falhas de segurança interna), a <strong class="text-petrolDark">Súmula 479 do STJ</strong> estabelece a responsabilidade objetiva das instituições financeiras por fortuito interno, analisada conforme as provas e a dinâmica de cada ocorrência.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pergunta 7 -->
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">Suspeito de erro médico ou odontológico. O que preciso reunir antes da análise?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
                     </button>
                     <div class="faq-content">
-                        <div class="pb-6 text-slate-600 text-sm leading-relaxed space-y-2">
+                        <div class="pb-6 text-slate-600 text-sm leading-relaxed">
                             <p>O primeiro passo é solicitar formalmente a cópia integral do <strong class="text-petrolDark">prontuário médico ou odontológico</strong> — que é um direito do paciente —, junto com exames, receitas, termos de consentimento e recibos. Como a responsabilidade do profissional liberal depende da apuração técnica de culpa (Art. 14, § 4º do CDC), a análise documental prévia é indispensável antes de qualquer medida judicial.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pergunta 8 -->
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">Moro fora de São Paulo. O atendimento 100% online tem a mesma validade jurídica?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
                     </button>
                     <div class="faq-content">
-                        <div class="pb-6 text-slate-600 text-sm leading-relaxed space-y-2">
+                        <div class="pb-6 text-slate-600 text-sm leading-relaxed">
                             <p><strong class="text-petrolDark">Sim.</strong> O Poder Judiciário brasileiro opera com processos digitais em todo o país. Realizamos reuniões por videochamada ou WhatsApp, recebemos documentos de forma segura e utilizamos assinatura eletrônica pelo celular com plena validade legal (Lei nº 14.063/2020) — além do atendimento presencial mediante agendamento em nossa sede no Brooklin (SP).</p>
                         </div>
                     </div>
@@ -783,9 +808,9 @@
     </section>
 
     <!-- Seção de Agendamento -->
-    <section id="contato" class="py-24 bg-surfaceAlt border-t border-slate-200/90 relative overflow-hidden scroll-mt-24">
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="text-center mb-16 space-y-3 reveal">
+    <section id="contato" class="py-20 sm:py-24 bg-surfaceAlt border-t border-slate-200/90 relative overflow-hidden scroll-mt-24">
+        <div class="container mx-auto px-5 sm:px-6 relative z-10">
+            <div class="text-center mb-12 sm:mb-16 space-y-3 reveal">
                 <div class="inline-flex items-center gap-2.5 text-petrol text-xs font-semibold tracking-[0.2em] uppercase">
                     <span class="w-6 h-[1px] bg-petrol"></span>
                     <span>Atendimento Online e Presencial</span>
@@ -794,9 +819,9 @@
                 <h2 class="font-serif text-3xl lg:text-5xl font-bold text-petrolDark">Agende uma Análise do Seu Caso</h2>
             </div>
 
-            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 max-w-6xl mx-auto">
                 <!-- Formulário Inteligente -->
-                <div class="bg-white p-8 lg:p-10 rounded-lg border border-slate-200/90 shadow-sm reveal-left">
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-lg border border-slate-200/90 shadow-sm reveal-left">
                     <h3 class="text-2xl font-serif font-bold text-petrolDark mb-2">Ficha de Triagem e Agendamento</h3>
                     <p class="text-slate-500 text-xs mb-6">Preencha os campos abaixo para iniciar seu atendimento com as informações organizadas.</p>
                     
@@ -821,6 +846,7 @@
                                     <option value="Direito Imobiliário / Civil">Direito Imobiliário / Civil</option>
                                     <option value="Família e Sucessões">Família e Sucessões</option>
                                     <option value="Direito Trabalhista">Direito Trabalhista</option>
+                                    <option value="Outra Área Jurídica">Outra Área Jurídica</option>
                                 </select>
                             </div>
                         </div>
@@ -847,9 +873,9 @@
                             <textarea id="cliente-resumo" rows="3" required class="w-full px-4 py-3 rounded-md input-clean resize-none text-sm" placeholder="Relate brevemente o ocorrido (ex: cirurgia negada, problema com imóvel, etc)..."></textarea>
                         </div>
 
-                        <div class="flex items-start gap-2 pt-1">
+                        <div class="flex items-start gap-2.5 pt-1">
                             <input type="checkbox" id="lgpd-consent" required class="mt-1 accent-petrol cursor-pointer">
-                            <label for="lgpd-consent" class="text-slate-500 text-xs leading-tight cursor-pointer">
+                            <label for="lgpd-consent" class="text-slate-500 text-xs leading-snug cursor-pointer">
                                 Declaro ciência da <button type="button" onclick="openModal('modal-privacidade')" class="text-petrol font-semibold underline hover:text-petrolDark">Política de Privacidade</button> e dos <button type="button" onclick="openModal('modal-termos')" class="text-petrol font-semibold underline hover:text-petrolDark">Termos de Uso</button>, autorizando o contato para triagem jurídica.
                             </label>
                         </div>
@@ -878,8 +904,8 @@
                 </div>
 
                 <!-- Informações Diretas e Mapa -->
-                <div class="space-y-8 flex flex-col justify-between reveal-right">
-                    <div class="space-y-6 bg-white p-8 rounded-lg border border-slate-200/90 shadow-sm">
+                <div class="space-y-6 sm:space-y-8 flex flex-col justify-between reveal-right">
+                    <div class="space-y-6 bg-white p-6 sm:p-8 rounded-lg border border-slate-200/90 shadow-sm">
                         <div class="flex items-start gap-4">
                             <div class="w-11 h-11 rounded-md bg-petrolTint border border-petrol/20 flex items-center justify-center flex-shrink-0">
                                 <i class="fab fa-whatsapp text-petrol text-xl"></i>
@@ -898,7 +924,7 @@
                             <div>
                                 <h4 class="text-petrolDark font-bold text-lg mb-1">E-mail Institucional e Telefone Fixo</h4>
                                 <p class="text-slate-600 text-sm">Fixo: <a href="tel:+551156861520" class="hover:text-petrol underline decoration-slate-300">(11) 5686-1520</a></p>
-                                <a href="mailto:judsonnaty@aasp.org.br?subject=Solicita%C3%A7%C3%A3o%20de%20Consulta%20Jur%C3%ADdica%20-%20Site" onclick="rastrearContato('contato_card_email')" class="text-petrol hover:text-petrolDark font-semibold text-sm block mt-0.5 transition-colors">judsonnaty@aasp.org.br</a>
+                                <a href="mailto:judsonnaty@aasp.org.br?subject=Solicita%C3%A7%C3%A3o%20de%20Consulta%20Jur%C3%ADdica%20-%20Site" onclick="rastrearContato('contato_card_email')" class="text-petrol hover:text-petrolDark font-semibold text-sm block mt-0.5 transition-colors break-all">judsonnaty@aasp.org.br</a>
                             </div>
                         </div>
 
@@ -922,8 +948,8 @@
     </section>
 
     <!-- Footer Institucional -->
-    <footer class="bg-petrolDeep text-slate-300 pt-16 pb-8 border-t border-petrol">
-        <div class="container mx-auto px-6">
+    <footer class="bg-petrolDeep text-slate-300 pt-16 pb-24 sm:pb-10 border-t border-petrol">
+        <div class="container mx-auto px-5 sm:px-6">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
                 <div>
                     <div class="flex items-center gap-3.5 mb-6">
@@ -993,15 +1019,15 @@
     <!-- MODAL 1: POLÍTICA DE PRIVACIDADE (LGPD) -->
     <div id="modal-privacidade" class="fixed inset-0 z-50 hidden bg-petrolDeep/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white border border-slate-200 rounded-lg max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
-            <div class="flex justify-between items-center p-6 border-b border-slate-200">
+            <div class="flex justify-between items-center p-5 sm:p-6 border-b border-slate-200">
                 <div class="flex items-center gap-3">
                     <i class="fas fa-user-shield text-petrol text-xl"></i>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark">Política de Privacidade e Proteção de Dados</h3>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-petrolDark">Política de Privacidade e Proteção de Dados</h3>
                 </div>
                 <button onclick="closeModal('modal-privacidade')" class="text-slate-400 hover:text-petrolDark text-2xl leading-none">&times;</button>
             </div>
             
-            <div class="p-6 overflow-y-auto modal-scroll space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
+            <div class="p-5 sm:p-6 overflow-y-auto modal-scroll space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
                 <p>O escritório <strong class="text-petrolDark">Judson Sousa Sociedade Individual de Advocacia</strong>, sob titularidade e responsabilidade técnica do <strong class="text-petrolDark">Dr. Judson Clementino de Sousa (OAB/SP 162.174)</strong>, com sede na Rua Barão do Triunfo, 88, Conj. 1106, Brooklin, São Paulo/SP, CEP 04602-000, reafirma seu compromisso com a privacidade, o sigilo profissional e a proteção dos dados pessoais de seus clientes e visitantes, em estrita observância à <strong class="text-petrolDark">Lei Geral de Proteção de Dados Pessoais (LGPD – Lei nº 13.709/2018)</strong> e ao Estatuto da Advocacia e da OAB (Lei nº 8.906/1994).</p>
 
                 <h4 class="text-petrol font-bold uppercase text-xs tracking-wider pt-2">1. Dados Coletados e Finalidade</h4>
@@ -1028,15 +1054,15 @@
     <!-- MODAL 2: TERMOS DE USO E AVISO LEGAL -->
     <div id="modal-termos" class="fixed inset-0 z-50 hidden bg-petrolDeep/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white border border-slate-200 rounded-lg max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
-            <div class="flex justify-between items-center p-6 border-b border-slate-200">
+            <div class="flex justify-between items-center p-5 sm:p-6 border-b border-slate-200">
                 <div class="flex items-center gap-3">
                     <i class="fas fa-gavel text-petrol text-xl"></i>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark">Termos de Uso e Aviso Legal</h3>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-petrolDark">Termos de Uso e Aviso Legal</h3>
                 </div>
                 <button onclick="closeModal('modal-termos')" class="text-slate-400 hover:text-petrolDark text-2xl leading-none">&times;</button>
             </div>
             
-            <div class="p-6 overflow-y-auto modal-scroll space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
+            <div class="p-5 sm:p-6 overflow-y-auto modal-scroll space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
                 <h4 class="text-petrol font-bold uppercase text-xs tracking-wider">1. Caráter Informativo (Provimento nº 205/2021 da OAB)</h4>
                 <p>Todo o conteúdo disponibilizado no website da <strong class="text-petrolDark">Judson Sousa Sociedade Individual de Advocacia</strong> possui caráter estritamente informativo e institucional, em respeito às normas éticas da Ordem dos Advogados do Brasil. Nenhuma informação aqui exposta substitui o aconselhamento jurídico formal e individualizado.</p>
 
@@ -1058,8 +1084,8 @@
         </div>
     </div>
 
-    <!-- WhatsApp Flutuante Discreto (com foto do titular) -->
-    <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20atendimento." target="_blank" onclick="rastrearContato('flutuante_whatsapp')" aria-label="Iniciar conversa no WhatsApp" class="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-white border border-slate-200 rounded-full pl-4 pr-1.5 py-1.5 shadow-lg hover:shadow-xl transition-all duration-300">
+    <!-- WhatsApp Flutuante Discreto -->
+    <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20atendimento." target="_blank" onclick="rastrearContato('flutuante_whatsapp')" aria-label="Iniciar conversa no WhatsApp" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group flex items-center gap-3 bg-white border border-slate-200 rounded-full pl-1.5 sm:pl-4 pr-1.5 py-1.5 shadow-lg hover:shadow-xl transition-all duration-300">
         <div class="hidden sm:block text-left leading-tight">
             <span class="block text-xs font-bold text-petrolDark">Falar no WhatsApp</span>
             <span class="block text-[11px] text-slate-500">Atendimento direto</span>
@@ -1073,7 +1099,7 @@
     </a>
 
     <!-- Botão Topo -->
-    <a href="#inicio" id="back-to-top" aria-label="Voltar ao topo" class="fixed bottom-24 right-7 bg-white border border-slate-300 text-petrolDark hover:bg-petrol hover:text-white hover:border-petrol w-11 h-11 rounded-md flex items-center justify-center text-base shadow-md transition-all duration-300 z-30">
+    <a href="#inicio" id="back-to-top" aria-label="Voltar ao topo" class="fixed bottom-24 right-6 bg-white border border-slate-300 text-petrolDark hover:bg-petrol hover:text-white hover:border-petrol w-11 h-11 rounded-md flex items-center justify-center text-base shadow-md transition-all duration-300 z-30">
         <i class="fas fa-arrow-up"></i>
     </a>
 
@@ -1089,7 +1115,7 @@
             }
         }
 
-        // Scroll Reveal real + Contadores animados ao entrar na tela
+        // Scroll Reveal sereno + Contadores lentos (2.8s)
         (function iniciarAnimacoesScroll() {
             const elementos = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
             const observer = new IntersectionObserver((entries, obs) => {
@@ -1099,23 +1125,23 @@
                         obs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
 
             elementos.forEach(el => observer.observe(el));
 
-            // Contadores (+25 e +2.000)
             const counters = document.querySelectorAll('.counter');
             const counterObserver = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (!entry.isIntersecting) return;
                     const el = entry.target;
                     const target = parseInt(el.getAttribute('data-target'), 10);
-                    const duration = 1200;
+                    const duration = 2800;
                     const start = performance.now();
+                    el.textContent = '0';
 
                     function update(now) {
                         const progress = Math.min((now - start) / duration, 1);
-                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const eased = 1 - Math.pow(1 - progress, 4);
                         const current = Math.floor(eased * target);
                         el.textContent = current.toLocaleString('pt-BR');
                         if (progress < 1) {
@@ -1127,28 +1153,51 @@
                     requestAnimationFrame(update);
                     obs.unobserve(el);
                 });
-            }, { threshold: 0.5 });
+            }, { threshold: 0.35 });
 
             counters.forEach(c => counterObserver.observe(c));
         })();
 
-        // Movimento sutil do texto do Hero acompanhando o scroll (Desktop)
-        (function iniciarMovimentoTextoScroll() {
+        // Movimento sutil do texto do Hero + barra de progresso + header compacto
+        (function iniciarEfeitosScroll() {
             const heroText = document.getElementById('hero-text-block');
-            if (!heroText || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const progressBar = document.getElementById('scroll-progress');
+            const nav = document.getElementById('nav-container');
+            const backToTopButton = document.getElementById('back-to-top');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             let ticking = false;
             window.addEventListener('scroll', () => {
                 if (!ticking) {
                     requestAnimationFrame(() => {
-                        if (window.innerWidth >= 1024 && window.scrollY < 700) {
-                            const offset = window.scrollY * 0.14;
-                            const opacity = Math.max(0.25, 1 - window.scrollY / 680);
-                            heroText.style.transform = `translateY(${offset}px)`;
-                            heroText.style.opacity = opacity;
-                        } else {
-                            heroText.style.transform = '';
-                            heroText.style.opacity = '';
+                        const y = window.scrollY;
+                        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                        if (progressBar && docHeight > 0) {
+                            progressBar.style.width = `${Math.min(100, (y / docHeight) * 100)}%`;
+                        }
+
+                        if (!reduceMotion && heroText) {
+                            if (window.innerWidth >= 1024 && y < 700) {
+                                heroText.style.transform = `translateY(${y * 0.14}px)`;
+                                heroText.style.opacity = Math.max(0.25, 1 - y / 680);
+                            } else {
+                                heroText.style.transform = '';
+                                heroText.style.opacity = '';
+                            }
+                        }
+
+                        if (nav) {
+                            if (y > 50) {
+                                nav.classList.add('py-2');
+                                nav.classList.remove('py-3.5');
+                            } else {
+                                nav.classList.add('py-3.5');
+                                nav.classList.remove('py-2');
+                            }
+                        }
+
+                        if (backToTopButton) {
+                            backToTopButton.classList.toggle('show', y > 500);
                         }
                         ticking = false;
                     });
@@ -1234,24 +1283,6 @@
             btn.setAttribute('aria-expanded', 'false');
             icon.classList.replace('fa-times', 'fa-bars');
         }
-
-        window.addEventListener('scroll', function() {
-            const nav = document.getElementById('nav-container');
-            if (window.scrollY > 50) {
-                nav.classList.add('py-2');
-                nav.classList.remove('py-3.5');
-            } else {
-                nav.classList.add('py-3.5');
-                nav.classList.remove('py-2');
-            }
-
-            const backToTopButton = document.getElementById('back-to-top');
-            if (window.scrollY > 500) {
-                backToTopButton.classList.add('show');
-            } else {
-                backToTopButton.classList.remove('show');
-            }
-        }, { passive: true });
 
         function mascaraTelefone(input) {
             let v = input.value.replace(/\D/g, '');
