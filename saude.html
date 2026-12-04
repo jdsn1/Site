@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-RMQ5HXT98P"></script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RMQ5HXT98P"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('config', 'G-RMQ5HXT98P');
     </script>
 
     <meta charset="UTF-8">
@@ -58,32 +60,44 @@
     </script>
     
     <style>
-        body { background-color: #F4F6F8; color: #1E293B; }
-        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+        body { background-color: #F4F6F8; color: #1E293B; overflow-x: hidden; }
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
         .faq-icon { transition: transform 0.3s ease; }
         html { scroll-behavior: smooth; }
         #back-to-top { opacity: 0; visibility: hidden; transition: all 0.3s ease; }
         #back-to-top.show { opacity: 1; visibility: visible; }
 
-        /* Hero Editorial com Banner do Dr. Judson */
+        /* Barra sutil de progresso de leitura */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background-color: #1F3E46;
+            z-index: 60;
+            transition: width 0.08s linear;
+        }
+
+        /* Hero Editorial com bannersite2.jpg */
         .hero-editorial {
             background-color: #0E2329;
         }
         @media (min-width: 1024px) {
             .hero-editorial {
                 background-image:
-                    linear-gradient(90deg, #0E2329 0%, #0E2329 36%, rgba(14, 35, 41, 0.94) 50%, rgba(14, 35, 41, 0.35) 70%, rgba(14, 35, 41, 0.06) 100%),
-                    url('bannersite.jpg');
+                    linear-gradient(90deg, #0E2329 0%, #0E2329 36%, rgba(14, 35, 41, 0.94) 51%, rgba(14, 35, 41, 0.30) 71%, rgba(14, 35, 41, 0.04) 100%),
+                    url('bannersite2.jpg');
                 background-size: cover;
-                background-position: right center;
+                background-position: right top;
                 background-repeat: no-repeat;
             }
         }
 
-        /* FAQ com Fundo Fixo (Ambiente Hospitalar em Tons Petróleo) */
+        /* FAQ com Fundo Fixo acompanhando o Scroll */
         .faq-parallax {
             background-image:
-                linear-gradient(180deg, rgba(13, 30, 35, 0.90) 0%, rgba(19, 42, 49, 0.85) 50%, rgba(13, 30, 35, 0.92) 100%),
+                linear-gradient(180deg, rgba(13, 30, 35, 0.91) 0%, rgba(19, 42, 49, 0.86) 50%, rgba(13, 30, 35, 0.93) 100%),
                 url('imgsiteadv2.webp');
             background-size: cover;
             background-position: center;
@@ -95,22 +109,22 @@
             }
         }
 
-        /* Animações ativadas no Scroll */
+        /* Animações serenas ativadas no Scroll */
         .reveal {
             opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
         .reveal-left {
             opacity: 0;
-            transform: translateX(-28px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateX(-24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal-right {
             opacity: 0;
-            transform: translateX(28px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateX(24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.is-visible,
         .reveal-left.is-visible,
@@ -118,9 +132,9 @@
             opacity: 1;
             transform: translate(0, 0);
         }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
+        .delay-100 { transition-delay: 110ms; }
+        .delay-200 { transition-delay: 220ms; }
+        .delay-300 { transition-delay: 330ms; }
 
         .scroll-glide {
             will-change: transform, opacity;
@@ -180,49 +194,59 @@
 </head>
 <body class="antialiased selection:bg-petrol selection:text-white">
 
+    <!-- Progresso de Leitura -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- Header Minimalista de Alta Conversão -->
     <header class="fixed w-full top-0 z-40 transition-all duration-300" id="main-header">
         <div class="bg-[#F8FAFC]/95 backdrop-blur-md border-b border-slate-200/90 w-full transition-all duration-300 py-3.5" id="nav-container">
-            <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="container mx-auto px-5 sm:px-6 flex justify-between items-center">
                 <a href="index.html" class="flex items-center gap-3 group" title="Voltar ao site institucional">
                     <img src="logolosangojsescritorio.png" alt="Brasão Judson Sousa Advocacia" class="h-10 w-10 sm:h-11 sm:w-11 object-contain transition-transform duration-300 group-hover:scale-105">
                     <div>
-                        <span class="font-serif font-bold text-base sm:text-lg tracking-widest text-petrolDark block leading-none">JUDSON SOUSA</span>
-                        <span class="text-[9px] sm:text-[10px] text-slate-500 font-semibold tracking-[0.16em] uppercase block mt-1">Direito Médico e da Saúde</span>
+                        <span class="font-serif font-bold text-sm sm:text-lg tracking-widest text-petrolDark block leading-none">JUDSON SOUSA</span>
+                        <span class="text-[8.5px] sm:text-[10px] text-slate-500 font-semibold tracking-[0.16em] uppercase block mt-1">Direito Médico e da Saúde</span>
                     </div>
                 </a>
 
-                <div class="flex items-center gap-5">
+                <div class="flex items-center gap-4 sm:gap-5">
                     <a href="index.html" class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-petrol transition-colors">
                         <i class="fas fa-arrow-left text-[10px]"></i> Site Institucional
                     </a>
-                    <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20a%20p%C3%A1gina%20de%20Direito%20da%20Sa%C3%BAde%20e%20preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20meu%20caso." target="_blank" onclick="rastrearContato('lp_saude_header_whatsapp')" class="bg-petrol hover:bg-petrolDark text-white px-4 sm:px-5 py-2.5 rounded-md font-semibold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2">
+                    <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20a%20p%C3%A1gina%20de%20Direito%20da%20Sa%C3%BAde%20e%20preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20meu%20caso." target="_blank" onclick="rastrearContato('lp_saude_header_whatsapp')" class="bg-petrol hover:bg-petrolDark text-white px-3.5 sm:px-5 py-2.5 rounded-md font-semibold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2">
                         <i class="fab fa-whatsapp text-base sm:text-lg text-[#4ADE80]"></i>
-                        <span>Analisar Meu Caso</span>
+                        <span class="hidden sm:inline">Analisar Meu Caso</span>
+                        <span class="sm:hidden">WhatsApp</span>
                     </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Hero Editorial com Banner do Dr. Judson -->
-    <section id="inicio" class="hero-editorial relative pt-28 pb-16 lg:pt-40 lg:pb-28 overflow-hidden text-white">
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="max-w-2xl space-y-7 scroll-glide" id="hero-text-block">
-                <div class="flex items-center gap-3 text-slate-300 text-xs font-medium tracking-[0.2em] uppercase">
-                    <span class="w-8 h-[1px] bg-slate-400"></span>
+    <!-- Hero Editorial com bannersite2.jpg -->
+    <section id="inicio" class="hero-editorial relative pt-[68px] pb-14 lg:pt-40 lg:pb-28 overflow-hidden text-white">
+        <!-- Retrato Mobile Integrado no Topo -->
+        <div class="lg:hidden relative w-full h-[300px] sm:h-[380px] overflow-hidden">
+            <img src="bannersite2.jpg" alt="Dr. Judson Clementino de Sousa" class="w-full h-full object-cover object-[84%_15%]">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E2329] via-[#0E2329]/25 to-transparent"></div>
+        </div>
+
+        <div class="container mx-auto px-5 sm:px-6 relative z-10 -mt-10 lg:mt-0">
+            <div class="max-w-2xl space-y-6 lg:space-y-7 scroll-glide" id="hero-text-block">
+                <div class="flex items-center gap-3 text-slate-300 text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase">
+                    <span class="w-7 h-[1px] bg-slate-400"></span>
                     <span>Tutelas de Urgência (Liminares) • Todo o Brasil</span>
                 </div>
                 
-                <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.15] text-white">
+                <h1 class="font-serif text-[30px] sm:text-5xl lg:text-[52px] font-bold leading-[1.15] text-white">
                     Plano de saúde negou sua <span class="italic font-normal text-slate-200">cirurgia, medicamento ou tratamento</span>?
                 </h1>
                 
                 <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl font-light">
-                    Quando há prescrição médica fundamentada, a recusa abusiva do plano de saúde ou do SUS pode ser combatida judicialmente por meio de <strong>pedido de liminar</strong>. Rigor técnico e mais de 25 anos de experiência na defesa de pacientes.
+                    Quando há prescrição médica fundamentada, a recusa abusiva do plano de saúde ou do SUS pode ser combatida judicialmente por meio de <strong class="font-medium text-white">pedido de liminar</strong>. Rigor técnico e mais de 25 anos de experiência na defesa de pacientes.
                 </p>
                 
-                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
                     <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Tive%20uma%20negativa%20de%20sa%C3%BAde%20e%20gostaria%20de%20falar%20sobre%20uma%20liminar." target="_blank" onclick="rastrearContato('lp_saude_hero_whatsapp')" class="bg-[#F8FAFC] hover:bg-white text-petrolDark px-7 py-4 rounded-md font-semibold text-sm sm:text-base transition-all duration-300 flex items-center justify-center gap-3 shadow-md">
                         <i class="fab fa-whatsapp text-xl text-[#15803D]"></i> Falar no WhatsApp Agora
                     </a>
@@ -237,18 +261,13 @@
                     <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> 100% digital ou presencial (SP)</span>
                 </div>
             </div>
-
-            <!-- Retrato no Mobile -->
-            <div class="mt-10 lg:hidden overflow-hidden rounded-lg border border-white/15 shadow-2xl">
-                <img src="bannersite.jpg" alt="Dr. Judson Clementino de Sousa" class="w-full h-72 sm:h-96 object-cover object-right">
-            </div>
         </div>
     </section>
 
     <!-- Faixa de Situações Prioritárias -->
-    <div class="bg-white border-b border-slate-200 py-8 relative z-20">
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+    <div class="bg-white border-b border-slate-200 py-8 sm:py-9 relative z-20">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
                 <div class="border-l-2 border-petrol pl-4 reveal">
                     <span class="text-xs font-semibold uppercase tracking-wider text-petrol block">Urgência Cirúrgica</span>
                     <p class="text-slate-600 text-xs sm:text-sm mt-1">Cirurgia robótica, próteses (OPME) e internações.</p>
@@ -269,10 +288,10 @@
         </div>
     </div>
 
-    <!-- Detalhamento das Demandas de Saúde -->
-    <section id="atuacao-saude" class="py-24 bg-surface">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-14 space-y-3 reveal">
+    <!-- Detalhamento das Demandas de Saúde (Cards com Imagens) -->
+    <section id="atuacao-saude" class="py-20 sm:py-24 bg-surface scroll-mt-20">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="text-center mb-12 sm:mb-14 space-y-3 reveal">
                 <div class="inline-flex items-center gap-2.5 text-petrol text-xs font-semibold tracking-[0.2em] uppercase">
                     <span class="w-6 h-[1px] bg-petrol"></span>
                     <span>Atuação Especializada</span>
@@ -281,53 +300,131 @@
                 <h2 class="font-serif text-3xl lg:text-5xl font-bold text-petrolDark">Como Protegemos o Direito à Sua Saúde</h2>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7 max-w-6xl mx-auto">
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 shadow-sm hover:border-teal-700/40 hover:shadow-md transition-all duration-300 group reveal">
-                    <div class="w-13 h-13 w-12 h-12 rounded-md bg-petrolTint text-petrol group-hover:bg-teal-700 group-hover:text-white flex items-center justify-center mb-5 transition-all duration-300">
-                        <i class="fas fa-procedures text-xl"></i>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 max-w-6xl mx-auto">
+                <!-- Card 1: Cirurgias e Materiais -->
+                <div class="bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-teal-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden reveal">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="saude-cirurgia.webp" alt="Cirurgias e Materiais (OPME)" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Cirurgias e Materiais (OPME)</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">A operadora não pode substituir a técnica cirúrgica ou os materiais prescritos pelo médico assistente. Atuamos contra negativas de cirurgia robótica, próteses importadas e internações.</p>
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-13 h-13 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-teal-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
+                                <i class="fas fa-procedures text-xl"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Cirurgias e Materiais (OPME)</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">A operadora não pode substituir a técnica cirúrgica ou os materiais prescritos pelo médico assistente. Atuamos contra negativas de cirurgia robótica, próteses importadas e internações.</p>
+                        </div>
+                        <button type="button" onclick="selecionarSituacao('Negativa de Cirurgia / Prótese')" class="mt-6 pt-4 border-t border-slate-100 w-full inline-flex items-center justify-between text-xs sm:text-sm font-semibold text-petrol group-hover:text-teal-700 transition-colors">
+                            <span>Analisar negativa de cirurgia</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 shadow-sm hover:border-rose-700/40 hover:shadow-md transition-all duration-300 group reveal delay-100">
-                    <div class="w-12 h-12 rounded-md bg-petrolTint text-petrol group-hover:bg-rose-700 group-hover:text-white flex items-center justify-center mb-5 transition-all duration-300">
-                        <i class="fas fa-pills text-xl"></i>
+                <!-- Card 2: Medicamentos de Alto Custo -->
+                <div class="bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-rose-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden reveal delay-100">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="saude-medicamentos.webp" alt="Medicamentos de Alto Custo" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Medicamentos de Alto Custo</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Fornecimento judicial pelo plano de saúde ou pelo SUS de quimioterápicos, imunobiológicos e fármacos de alto custo, inclusive fora do rol da ANS quando há prescrição fundamentada.</p>
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-rose-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
+                                <i class="fas fa-pills text-xl"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Medicamentos de Alto Custo</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Fornecimento judicial pelo plano de saúde ou pelo SUS de quimioterápicos, imunobiológicos e fármacos de alto custo, inclusive fora do rol da ANS quando há prescrição fundamentada.</p>
+                        </div>
+                        <button type="button" onclick="selecionarSituacao('Medicamento de Alto Custo / Oncológico')" class="mt-6 pt-4 border-t border-slate-100 w-full inline-flex items-center justify-between text-xs sm:text-sm font-semibold text-petrol group-hover:text-rose-700 transition-colors">
+                            <span>Analisar negativa de medicamento</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 shadow-sm hover:border-sky-700/40 hover:shadow-md transition-all duration-300 group reveal delay-200">
-                    <div class="w-12 h-12 rounded-md bg-petrolTint text-petrol group-hover:bg-sky-700 group-hover:text-white flex items-center justify-center mb-5 transition-all duration-300">
-                        <i class="fas fa-puzzle-piece text-xl"></i>
+                <!-- Card 3: Autismo (TEA) -->
+                <div class="bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-sky-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden reveal delay-200">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv5.webp" alt="Autismo (TEA) e Terapias" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Autismo (TEA) e Terapias</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Garantia de cobertura integral ou reembolso adequado para terapias multidisciplinares (ABA, fonoaudiologia, psicologia, TO e psicopedagogia) sem limitação anual de sessões.</p>
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-sky-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
+                                <i class="fas fa-puzzle-piece text-xl"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Autismo (TEA) e Terapias</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Garantia de cobertura integral ou reembolso adequado para terapias multidisciplinares (ABA, fonoaudiologia, psicologia, TO e psicopedagogia) sem limitação anual de sessões.</p>
+                        </div>
+                        <button type="button" onclick="selecionarSituacao('Terapias para Autismo (TEA / ABA)')" class="mt-6 pt-4 border-t border-slate-100 w-full inline-flex items-center justify-between text-xs sm:text-sm font-semibold text-petrol group-hover:text-sky-700 transition-colors">
+                            <span>Analisar caso de TEA / ABA</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 shadow-sm hover:border-emerald-700/40 hover:shadow-md transition-all duration-300 group reveal">
-                    <div class="w-12 h-12 rounded-md bg-petrolTint text-petrol group-hover:bg-emerald-700 group-hover:text-white flex items-center justify-center mb-5 transition-all duration-300">
-                        <i class="fas fa-house-medical text-xl"></i>
+                <!-- Card 4: Home Care -->
+                <div class="bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-emerald-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden reveal">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="saude-homecare.webp" alt="Home Care (Internação Domiciliar)" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Home Care (Internação Domiciliar)</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Quando o médico indica cuidados domiciliares com enfermagem, fisioterapia e equipamentos, a recusa do plano sob alegação de ausência contratual pode ser revertida judicialmente.</p>
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-emerald-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
+                                <i class="fas fa-house-medical text-xl"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Home Care (Internação Domiciliar)</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Quando o médico indica cuidados domiciliares com enfermagem, fisioterapia e equipamentos, a recusa do plano sob alegação de ausência contratual pode ser revertida judicialmente.</p>
+                        </div>
+                        <button type="button" onclick="selecionarSituacao('Home Care / Internação')" class="mt-6 pt-4 border-t border-slate-100 w-full inline-flex items-center justify-between text-xs sm:text-sm font-semibold text-petrol group-hover:text-emerald-700 transition-colors">
+                            <span>Analisar pedido de Home Care</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 shadow-sm hover:border-amber-700/40 hover:shadow-md transition-all duration-300 group reveal delay-100">
-                    <div class="w-12 h-12 rounded-md bg-petrolTint text-petrol group-hover:bg-amber-700 group-hover:text-white flex items-center justify-center mb-5 transition-all duration-300">
-                        <i class="fas fa-file-invoice-dollar text-xl"></i>
+                <!-- Card 5: Reajustes e Cancelamentos -->
+                <div class="bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-amber-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden reveal delay-100">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="saude-reajuste.webp" alt="Reajustes e Cancelamentos de Planos de Saúde" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Reajustes e Cancelamentos</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Defesa contra rescisão unilateral do contrato durante tratamento contínuo, reajustes abusivos por faixa etária ou sinistralidade e negativas de reembolso médico.</p>
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-amber-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
+                                <i class="fas fa-file-invoice-dollar text-xl"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Reajustes e Cancelamentos</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Defesa contra rescisão unilateral do contrato durante tratamento contínuo, reajustes abusivos por faixa etária ou sinistralidade e negativas de reembolso médico.</p>
+                        </div>
+                        <button type="button" onclick="selecionarSituacao('Reajuste Abusivo / Cancelamento')" class="mt-6 pt-4 border-t border-slate-100 w-full inline-flex items-center justify-between text-xs sm:text-sm font-semibold text-petrol group-hover:text-amber-700 transition-colors">
+                            <span>Analisar reajuste ou cancelamento</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="bg-white p-8 rounded-lg border border-slate-200/90 shadow-sm hover:border-cyan-700/40 hover:shadow-md transition-all duration-300 group reveal delay-200">
-                    <div class="w-12 h-12 rounded-md bg-petrolTint text-petrol group-hover:bg-cyan-700 group-hover:text-white flex items-center justify-center mb-5 transition-all duration-300">
-                        <i class="fas fa-user-md text-xl"></i>
+                <!-- Card 6: Erro Médico e Odontológico -->
+                <div class="bg-white rounded-lg border border-slate-200/90 shadow-sm hover:border-cyan-700/40 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden reveal delay-200">
+                    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-petrolDark">
+                        <img src="imgsiteadv1.webp" alt="Erro Médico e Odontológico" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-petrolDeep/50 via-transparent to-transparent"></div>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Erro Médico e Odontológico</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Análise técnica rigorosa e ações reparatórias em casos de falha na prestação de serviço hospitalar, médico ou odontológico que causem danos ao paciente.</p>
+                    <div class="p-6 sm:p-7 pt-0 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="-mt-7 relative z-10 w-14 h-14 rounded-lg bg-petrolTint text-petrol group-hover:bg-cyan-700 group-hover:text-white border-2 border-white flex items-center justify-center mb-5 transition-all duration-300 shadow-sm">
+                                <i class="fas fa-user-md text-xl"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-petrolDark mb-3">Erro Médico e Odontológico</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Análise técnica rigorosa e ações reparatórias em casos de falha na prestação de serviço hospitalar, médico ou odontológico que causem danos ao paciente.</p>
+                        </div>
+                        <button type="button" onclick="selecionarSituacao('Erro Médico ou Odontológico')" class="mt-6 pt-4 border-t border-slate-100 w-full inline-flex items-center justify-between text-xs sm:text-sm font-semibold text-petrol group-hover:text-cyan-700 transition-colors">
+                            <span>Analisar erro médico ou odonto</span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -337,10 +434,10 @@
                     <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-petrol block">Atendimento Personalizado</span>
                     <h3 class="font-serif text-xl sm:text-2xl font-bold text-petrolDark">Não achou a sua negativa ou tratamento acima?</h3>
                     <p class="text-slate-600 text-sm max-w-2xl leading-relaxed">
-                        Exames de alta complexidade, cirurgias reparadoras pós-bariátrica, fertilização, radioterapia ou negativa por carência também podem ser analisados. Relate sua situação diretamente.
+                        Exames de alta complexidade, cirurgias reparadoras pós-bariátrica, radioterapia, fornecimento pelo SUS ou negativa por prazo de carência também podem ser analisados. Relate sua situação diretamente.
                     </p>
                 </div>
-                <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20a%20p%C3%A1gina%20de%20Direito%20da%20Sa%C3%BAde%20e%20tenho%20uma%20situa%C3%A7%C3%A3o%20espec%C3%ADfica%20para%20analisar." target="_blank" onclick="rastrearContato('lp_saude_nao_achou_caso_whatsapp')" class="flex-shrink-0 bg-petrol hover:bg-petrolDark text-white font-semibold px-6 py-3.5 rounded-md text-sm transition-all duration-300 inline-flex items-center gap-2.5">
+                <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20a%20p%C3%A1gina%20de%20Direito%20da%20Sa%C3%BAde%20e%20tenho%20uma%20situa%C3%A7%C3%A3o%20espec%C3%ADfica%20para%20analisar." target="_blank" onclick="rastrearContato('lp_saude_nao_achou_caso_whatsapp')" class="w-full md:w-auto flex-shrink-0 bg-petrol hover:bg-petrolDark text-white font-semibold px-6 py-3.5 rounded-md text-sm transition-all duration-300 inline-flex items-center justify-center gap-2.5">
                     <i class="fab fa-whatsapp text-lg text-[#4ADE80]"></i> Consultar sobre meu caso
                 </a>
             </div>
@@ -348,9 +445,9 @@
     </section>
 
     <!-- Como Funciona + Checklist de Documentos -->
-    <section class="py-24 bg-white border-t border-slate-200/90">
-        <div class="container mx-auto px-6 max-w-6xl">
-            <div class="text-center mb-14 space-y-3 reveal">
+    <section class="py-20 sm:py-24 bg-white border-t border-slate-200/90">
+        <div class="container mx-auto px-5 sm:px-6 max-w-6xl">
+            <div class="text-center mb-12 sm:mb-14 space-y-3 reveal">
                 <div class="inline-flex items-center gap-2.5 text-petrol text-xs font-semibold tracking-[0.2em] uppercase">
                     <span class="w-6 h-[1px] bg-petrol"></span>
                     <span>Passo a Passo</span>
@@ -359,18 +456,18 @@
                 <h2 class="font-serif text-3xl lg:text-5xl font-bold text-petrolDark">Como Funciona o Pedido de Liminar</h2>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8 mb-12">
-                <div class="bg-surface border border-slate-200 rounded-lg p-8 reveal">
+            <div class="grid md:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12">
+                <div class="bg-surface border border-slate-200 rounded-lg p-7 sm:p-8 reveal">
                     <span class="font-serif text-4xl font-bold text-petrol/25 block mb-3">01</span>
                     <h3 class="font-serif text-xl font-bold text-petrolDark mb-2">Envio pelo WhatsApp</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">Você nos envia foto ou PDF do laudo médico e da negativa do plano (ou número de protocolo) pelo WhatsApp ou formulário abaixo.</p>
                 </div>
-                <div class="bg-surface border border-slate-200 rounded-lg p-8 reveal delay-100">
+                <div class="bg-surface border border-slate-200 rounded-lg p-7 sm:p-8 reveal delay-100">
                     <span class="font-serif text-4xl font-bold text-petrol/25 block mb-3">02</span>
                     <h3 class="font-serif text-xl font-bold text-petrolDark mb-2">Análise Jurídica Rápida</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">Verificamos a fundamentação médica, os prazos e explicamos com clareza a viabilidade do pedido e os próximos passos, sem juridiquês.</p>
                 </div>
-                <div class="bg-surface border border-slate-200 rounded-lg p-8 reveal delay-200">
+                <div class="bg-surface border border-slate-200 rounded-lg p-7 sm:p-8 reveal delay-200">
                     <span class="font-serif text-4xl font-bold text-petrol/25 block mb-3">03</span>
                     <h3 class="font-serif text-xl font-bold text-petrolDark mb-2">Protocolo com Urgência</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">Com tudo assinado digitalmente pelo celular, protocolamos a ação com pedido de tutela de urgência para apreciação prioritária pelo juiz.</p>
@@ -378,7 +475,7 @@
             </div>
 
             <!-- Checklist de Documentos -->
-            <div class="bg-petrolDark text-white rounded-lg p-7 sm:p-9 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 reveal">
+            <div class="bg-petrolDark text-white rounded-lg p-6 sm:p-9 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 reveal">
                 <div class="space-y-2">
                     <h4 class="font-serif text-xl font-bold text-white"><i class="fas fa-folder-open text-slate-300 mr-2"></i>O que separar para agilizar a análise?</h4>
                     <p class="text-slate-300 text-sm font-light">Mesmo que ainda não tenha tudo, pode nos chamar — orientamos como solicitar o que faltar:</p>
@@ -388,18 +485,18 @@
                         <span><i class="fas fa-check text-[#4ADE80] mr-1.5"></i> Carteirinha do convênio</span>
                     </div>
                 </div>
-                <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Gostaria%20de%20enviar%20meu%20laudo%20m%C3%A9dico%20para%20an%C3%A1lise%20de%20urg%C3%AAncia." target="_blank" onclick="rastrearContato('lp_saude_checklist_whatsapp')" class="flex-shrink-0 bg-[#F8FAFC] hover:bg-white text-petrolDark font-semibold px-6 py-3.5 rounded-md text-sm transition-all flex items-center gap-2">
+                <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Gostaria%20de%20enviar%20meu%20laudo%20m%C3%A9dico%20para%20an%C3%A1lise%20de%20urg%C3%AAncia." target="_blank" onclick="rastrearContato('lp_saude_checklist_whatsapp')" class="w-full lg:w-auto flex-shrink-0 bg-[#F8FAFC] hover:bg-white text-petrolDark font-semibold px-6 py-3.5 rounded-md text-sm transition-all flex items-center justify-center gap-2">
                     <i class="fab fa-whatsapp text-lg text-[#15803D]"></i> Enviar Documentos Agora
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Autoridade: Dr. Judson Sousa -->
-    <section class="py-24 bg-surfaceAlt border-t border-slate-200/90">
-        <div class="container mx-auto px-6 max-w-5xl">
-            <div class="grid md:grid-cols-12 gap-12 items-center">
-                <div class="md:col-span-4 max-w-[280px] mx-auto relative reveal-left">
+    <!-- Autoridade: Dr. Judson Sousa com Contadores Lentos -->
+    <section class="py-20 sm:py-24 bg-surfaceAlt border-t border-slate-200/90">
+        <div class="container mx-auto px-5 sm:px-6 max-w-5xl">
+            <div class="grid md:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="md:col-span-4 max-w-[260px] sm:max-w-[280px] mx-auto relative reveal-left">
                     <div class="absolute inset-0 border border-petrol/30 translate-x-3 translate-y-3 rounded-lg z-0"></div>
                     <img src="333680.jpg" loading="lazy" alt="Dr. Judson Clementino de Sousa" class="relative z-10 w-full aspect-[3/4] object-cover object-top rounded-lg shadow-lg">
                 </div>
@@ -409,10 +506,22 @@
                         <span>Responsável Técnico</span>
                     </div>
                     <h2 class="font-serif text-3xl lg:text-4xl font-bold text-petrolDark">Dr. Judson Clementino de Sousa</h2>
-                    <p class="text-petrol font-serif italic border-l-2 border-petrol pl-4 text-lg">OAB/SP 162.174 — Mais de 25 anos de experiência</p>
+                    <p class="text-petrol font-serif italic border-l-2 border-petrol pl-4 text-base sm:text-lg">OAB/SP 162.174 — Especialista em Direito Médico e da Saúde</p>
                     <p class="text-slate-700 text-sm sm:text-base leading-relaxed text-justify">
-                        Especialista em <strong class="text-petrolDark">Direito Médico, Hospitalar, Odontológico e da Saúde</strong>, lidera a <strong class="text-petrolDark">Judson Sousa Sociedade Individual de Advocacia</strong>, com sede física no Brooklin (São Paulo/SP) e atuação 100% digital em todo o Brasil. Ao longo de mais de duas décadas e mais de 2.000 casos atuados, nossa banca combina rigor técnico e atendimento humanizado para proteger pacientes em momentos decisivos.
+                        Especialista em <strong class="text-petrolDark">Direito Médico, Hospitalar, Odontológico e da Saúde</strong>, lidera a <strong class="text-petrolDark">Judson Sousa Sociedade Individual de Advocacia</strong>, com sede física no Brooklin (São Paulo/SP) e atuação 100% digital em todo o Brasil. Ao longo de mais de duas décadas, nossa banca combina rigor técnico e atendimento humanizado para proteger pacientes em momentos decisivos.
                     </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-3 border-t border-slate-300/70 max-w-md">
+                        <div>
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-petrolDark block">+<span class="counter" data-target="25">25</span> Anos</span>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">De Experiência Jurídica</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-petrolDark block">+<span class="counter" data-target="2000">2.000</span></span>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-medium">Casos Atuados</span>
+                        </div>
+                    </div>
+
                     <div class="pt-2">
                         <a href="index.html#atuacao" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-petrol hover:text-petrolDark underline underline-offset-4 transition-colors">
                             Conhecer todas as áreas de atuação da banca <i class="fas fa-arrow-right text-[10px]"></i>
@@ -426,9 +535,9 @@
     <!-- FUTURO BLOCO: AVALIAÇÕES DO GOOGLE -->
 
     <!-- FAQ Exclusivo de Direito da Saúde com Fundo Fixo -->
-    <section id="faq" class="faq-parallax py-24 relative scroll-mt-20">
-        <div class="container mx-auto px-6 max-w-4xl relative z-10">
-            <div class="text-center mb-14 space-y-3 reveal">
+    <section id="faq" class="faq-parallax py-20 sm:py-24 relative scroll-mt-20">
+        <div class="container mx-auto px-5 sm:px-6 max-w-4xl relative z-10">
+            <div class="text-center mb-12 sm:mb-14 space-y-3 reveal">
                 <div class="inline-flex items-center gap-2.5 text-slate-300 text-xs font-semibold tracking-[0.2em] uppercase">
                     <span class="w-6 h-[1px] bg-slate-400"></span>
                     <span>Esclarecimentos Jurídicos</span>
@@ -438,7 +547,7 @@
             </div>
             
             <div class="space-y-3 reveal delay-100">
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">Quanto tempo leva para o juiz analisar um pedido de liminar?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
@@ -450,7 +559,7 @@
                     </div>
                 </div>
 
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">O plano disse que o tratamento "não está no Rol da ANS". Posso recorrer?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
@@ -462,7 +571,7 @@
                     </div>
                 </div>
 
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">O plano pode limitar sessões de terapia ABA ou fonoaudiologia para Autismo (TEA)?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
@@ -474,7 +583,7 @@
                     </div>
                 </div>
 
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">Meu contrato exclui "Home Care". Ainda assim posso exigir a internação domiciliar?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
@@ -486,7 +595,7 @@
                     </div>
                 </div>
 
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">O plano pode negar atendimento de urgência ou emergência alegando prazo de carência?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
@@ -498,7 +607,7 @@
                     </div>
                 </div>
 
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">A operadora cancelou meu plano coletivo durante um tratamento grave. Isso é permitido?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
@@ -510,7 +619,7 @@
                     </div>
                 </div>
 
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">E se o plano de saúde se recusar a dar a negativa por escrito?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
@@ -522,7 +631,7 @@
                     </div>
                 </div>
 
-                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-6 shadow-md">
+                <div class="border border-white/15 rounded-lg bg-white/95 backdrop-blur-sm px-5 sm:px-6 shadow-md">
                     <button class="w-full py-5 text-left flex justify-between items-center focus:outline-none group" onclick="toggleFaq(this)">
                         <span class="font-serif font-semibold text-base sm:text-lg text-petrolDark group-hover:text-petrol transition-colors pr-4">Preciso morar em São Paulo para ingressar com a ação?</span>
                         <span class="text-petrol text-2xl font-light faq-icon">+</span>
@@ -538,8 +647,8 @@
     </section>
 
     <!-- Formulário de Triagem Específico de Saúde -->
-    <section id="triagem" class="py-24 bg-surfaceAlt border-t border-slate-200/90 scroll-mt-20">
-        <div class="container mx-auto px-6 max-w-3xl">
+    <section id="triagem" class="py-20 sm:py-24 bg-surfaceAlt border-t border-slate-200/90 scroll-mt-20">
+        <div class="container mx-auto px-5 sm:px-6 max-w-3xl">
             <div class="text-center mb-10 space-y-3 reveal">
                 <div class="inline-flex items-center gap-2.5 text-petrol text-xs font-semibold tracking-[0.2em] uppercase">
                     <span class="w-6 h-[1px] bg-petrol"></span>
@@ -550,7 +659,7 @@
                 <p class="text-slate-600 text-sm max-w-xl mx-auto">Preencha os dados abaixo para enviar seu relato organizado diretamente para o WhatsApp da nossa equipe jurídica.</p>
             </div>
 
-            <div class="bg-white p-8 sm:p-10 rounded-lg border border-slate-200/90 shadow-sm reveal delay-100">
+            <div class="bg-white p-6 sm:p-10 rounded-lg border border-slate-200/90 shadow-sm reveal delay-100">
                 <form id="triagem-saude-form" onsubmit="event.preventDefault();" class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
@@ -588,9 +697,9 @@
                         <textarea id="saude-resumo" rows="3" required class="w-full px-4 py-3 rounded-md input-clean resize-none text-sm" placeholder="Conte brevemente o tratamento prescrito e o motivo da negativa..."></textarea>
                     </div>
 
-                    <div class="flex items-start gap-2 pt-1">
+                    <div class="flex items-start gap-2.5 pt-1">
                         <input type="checkbox" id="saude-lgpd" required class="mt-1 accent-petrol cursor-pointer">
-                        <label for="saude-lgpd" class="text-slate-500 text-xs leading-tight cursor-pointer">
+                        <label for="saude-lgpd" class="text-slate-500 text-xs leading-snug cursor-pointer">
                             Declaro ciência da <button type="button" onclick="openModal('modal-privacidade')" class="text-petrol font-semibold underline">Política de Privacidade</button> e dos <button type="button" onclick="openModal('modal-termos')" class="text-petrol font-semibold underline">Termos de Uso</button>, autorizando o contato sob sigilo profissional.
                         </label>
                     </div>
@@ -613,8 +722,8 @@
     </section>
 
     <!-- Footer Enxuto e Conforme OAB -->
-    <footer class="bg-petrolDeep text-slate-300 py-12 border-t border-petrol">
-        <div class="container mx-auto px-6 max-w-5xl text-center space-y-5">
+    <footer class="bg-petrolDeep text-slate-300 pt-12 pb-24 sm:pb-12 border-t border-petrol">
+        <div class="container mx-auto px-5 sm:px-6 max-w-5xl text-center space-y-5">
             <div class="flex items-center justify-center gap-3">
                 <img src="logolosangojsescritorio.png" alt="Brasão Judson Sousa" class="h-10 w-10 object-contain bg-surface rounded-md p-1">
                 <div class="text-left">
@@ -628,8 +737,10 @@
                 Responsável Técnico: Dr. Judson Clementino de Sousa — OAB/SP 162.174. Conteúdo estritamente informativo (Provimento nº 205/2021 da OAB).
             </p>
 
-            <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400 pt-2">
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-2">
                 <a href="index.html" class="hover:text-white underline underline-offset-4">Voltar ao Site Principal</a>
+                <a href="consumidor.html" class="hover:text-white underline underline-offset-4">Defesa do Consumidor</a>
+                <a href="imobiliario.html" class="hover:text-white underline underline-offset-4">Direito Imobiliário</a>
                 <button onclick="openModal('modal-privacidade')" class="hover:text-white underline underline-offset-4">Política de Privacidade (LGPD)</button>
                 <button onclick="openModal('modal-termos')" class="hover:text-white underline underline-offset-4">Termos de Uso e Aviso Legal</button>
             </div>
@@ -639,14 +750,14 @@
     <!-- MODAL 1: POLÍTICA DE PRIVACIDADE (LGPD) -->
     <div id="modal-privacidade" class="fixed inset-0 z-50 hidden bg-petrolDeep/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white border border-slate-200 rounded-lg max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
-            <div class="flex justify-between items-center p-6 border-b border-slate-200">
+            <div class="flex justify-between items-center p-5 sm:p-6 border-b border-slate-200">
                 <div class="flex items-center gap-3">
                     <i class="fas fa-user-shield text-petrol text-xl"></i>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark">Política de Privacidade e Proteção de Dados</h3>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-petrolDark">Política de Privacidade e Proteção de Dados</h3>
                 </div>
                 <button onclick="closeModal('modal-privacidade')" class="text-slate-400 hover:text-petrolDark text-2xl leading-none">&times;</button>
             </div>
-            <div class="p-6 overflow-y-auto modal-scroll space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
+            <div class="p-5 sm:p-6 overflow-y-auto modal-scroll space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
                 <p>O escritório <strong class="text-petrolDark">Judson Sousa Sociedade Individual de Advocacia</strong> (OAB/SP 162.174) observa rigorosamente a <strong class="text-petrolDark">LGPD (Lei nº 13.709/2018)</strong> e o sigilo profissional advocatício. Os dados fornecidos na triagem são enviados diretamente via WhatsApp ou e-mail do próprio usuário, sem armazenamento em bancos de dados de terceiros.</p>
                 <p>Informações sensíveis de saúde compartilhadas voluntariamente são tratadas sob sigilo profissional para procedimentos preliminares e exercício regular de direitos (Art. 7º, V e VI, e Art. 11, II, da LGPD). Contato do encarregado: <strong class="text-petrolDark">judsonnaty@aasp.org.br</strong>.</p>
             </div>
@@ -659,14 +770,14 @@
     <!-- MODAL 2: TERMOS DE USO E AVISO LEGAL -->
     <div id="modal-termos" class="fixed inset-0 z-50 hidden bg-petrolDeep/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white border border-slate-200 rounded-lg max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
-            <div class="flex justify-between items-center p-6 border-b border-slate-200">
+            <div class="flex justify-between items-center p-5 sm:p-6 border-b border-slate-200">
                 <div class="flex items-center gap-3">
                     <i class="fas fa-gavel text-petrol text-xl"></i>
-                    <h3 class="font-serif text-xl font-bold text-petrolDark">Termos de Uso e Aviso Legal</h3>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-petrolDark">Termos de Uso e Aviso Legal</h3>
                 </div>
                 <button onclick="closeModal('modal-termos')" class="text-slate-400 hover:text-petrolDark text-2xl leading-none">&times;</button>
             </div>
-            <div class="p-6 overflow-y-auto modal-scroll space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
+            <div class="p-5 sm:p-6 overflow-y-auto modal-scroll space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
                 <p>Esta página possui caráter estritamente informativo (Provimento nº 205/2021 da OAB). O envio de mensagens ou documentos pela triagem não constitui contratação automática nem obrigação de protocolo antes da assinatura de Contrato de Honorários e Procuração.</p>
                 <p>A advocacia é atividade de meio, não havendo promessa ou garantia prévia de resultado judicial.</p>
             </div>
@@ -677,7 +788,7 @@
     </div>
 
     <!-- WhatsApp Flutuante Discreto -->
-    <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20a%20p%C3%A1gina%20de%20Direito%20da%20Sa%C3%BAde%20e%20gostaria%20de%20atendimento." target="_blank" onclick="rastrearContato('lp_saude_flutuante_whatsapp')" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-white border border-slate-200 rounded-full pl-4 pr-1.5 py-1.5 shadow-lg hover:shadow-xl transition-all duration-300">
+    <a href="https://wa.me/5511970414575?text=Ol%C3%A1%2C%20Dr.%20Judson!%20Acessei%20a%20p%C3%A1gina%20de%20Direito%20da%20Sa%C3%BAde%20e%20gostaria%20de%20atendimento." target="_blank" onclick="rastrearContato('lp_saude_flutuante_whatsapp')" aria-label="Falar no WhatsApp" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group flex items-center gap-3 bg-white border border-slate-200 rounded-full pl-1.5 sm:pl-4 pr-1.5 py-1.5 shadow-lg hover:shadow-xl transition-all duration-300">
         <div class="hidden sm:block text-left leading-tight">
             <span class="block text-xs font-bold text-petrolDark">Urgência de Saúde?</span>
             <span class="block text-[11px] text-slate-500">Fale no WhatsApp</span>
@@ -691,7 +802,7 @@
     </a>
 
     <!-- Botão Topo -->
-    <a href="#inicio" id="back-to-top" aria-label="Voltar ao topo" class="fixed bottom-24 right-7 bg-white border border-slate-300 text-petrolDark hover:bg-petrol hover:text-white hover:border-petrol w-11 h-11 rounded-md flex items-center justify-center text-base shadow-md transition-all duration-300 z-30">
+    <a href="#inicio" id="back-to-top" aria-label="Voltar ao topo" class="fixed bottom-24 right-6 bg-white border border-slate-300 text-petrolDark hover:bg-petrol hover:text-white hover:border-petrol w-11 h-11 rounded-md flex items-center justify-center text-base shadow-md transition-all duration-300 z-30">
         <i class="fas fa-arrow-up"></i>
     </a>
 
@@ -707,7 +818,15 @@
             }
         }
 
-        // Scroll Reveal real
+        // Pré-seleciona a situação no formulário e rola suavemente até a triagem
+        function selecionarSituacao(valor) {
+            const select = document.getElementById('saude-tipo');
+            const destino = document.getElementById('triagem');
+            if (select) select.value = valor;
+            if (destino) destino.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Scroll Reveal sereno + Contadores lentos (2.8s)
         (function iniciarAnimacoesScroll() {
             const elementos = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
             const observer = new IntersectionObserver((entries, obs) => {
@@ -717,28 +836,79 @@
                         obs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
 
             elementos.forEach(el => observer.observe(el));
+
+            const counters = document.querySelectorAll('.counter');
+            const counterObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'), 10);
+                    const duration = 2800;
+                    const start = performance.now();
+                    el.textContent = '0';
+
+                    function update(now) {
+                        const progress = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 4);
+                        const current = Math.floor(eased * target);
+                        el.textContent = current.toLocaleString('pt-BR');
+                        if (progress < 1) {
+                            requestAnimationFrame(update);
+                        } else {
+                            el.textContent = target.toLocaleString('pt-BR');
+                        }
+                    }
+                    requestAnimationFrame(update);
+                    obs.unobserve(el);
+                });
+            }, { threshold: 0.35 });
+
+            counters.forEach(c => counterObserver.observe(c));
         })();
 
-        // Movimento sutil do texto do Hero acompanhando o scroll (Desktop)
-        (function iniciarMovimentoTextoScroll() {
+        // Movimento sutil do texto do Hero + barra de progresso + header compacto
+        (function iniciarEfeitosScroll() {
             const heroText = document.getElementById('hero-text-block');
-            if (!heroText || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const progressBar = document.getElementById('scroll-progress');
+            const nav = document.getElementById('nav-container');
+            const backToTopButton = document.getElementById('back-to-top');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             let ticking = false;
             window.addEventListener('scroll', () => {
                 if (!ticking) {
                     requestAnimationFrame(() => {
-                        if (window.innerWidth >= 1024 && window.scrollY < 700) {
-                            const offset = window.scrollY * 0.14;
-                            const opacity = Math.max(0.25, 1 - window.scrollY / 680);
-                            heroText.style.transform = `translateY(${offset}px)`;
-                            heroText.style.opacity = opacity;
-                        } else {
-                            heroText.style.transform = '';
-                            heroText.style.opacity = '';
+                        const y = window.scrollY;
+                        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                        if (progressBar && docHeight > 0) {
+                            progressBar.style.width = `${Math.min(100, (y / docHeight) * 100)}%`;
+                        }
+
+                        if (!reduceMotion && heroText) {
+                            if (window.innerWidth >= 1024 && y < 700) {
+                                heroText.style.transform = `translateY(${y * 0.14}px)`;
+                                heroText.style.opacity = Math.max(0.25, 1 - y / 680);
+                            } else {
+                                heroText.style.transform = '';
+                                heroText.style.opacity = '';
+                            }
+                        }
+
+                        if (nav) {
+                            if (y > 50) {
+                                nav.classList.add('py-2');
+                                nav.classList.remove('py-3.5');
+                            } else {
+                                nav.classList.add('py-3.5');
+                                nav.classList.remove('py-2');
+                            }
+                        }
+
+                        if (backToTopButton) {
+                            backToTopButton.classList.toggle('show', y > 500);
                         }
                         ticking = false;
                     });
@@ -746,24 +916,6 @@
                 }
             }, { passive: true });
         })();
-
-        window.addEventListener('scroll', function() {
-            const nav = document.getElementById('nav-container');
-            if (window.scrollY > 50) {
-                nav.classList.add('py-2');
-                nav.classList.remove('py-3.5');
-            } else {
-                nav.classList.add('py-3.5');
-                nav.classList.remove('py-2');
-            }
-
-            const backToTopButton = document.getElementById('back-to-top');
-            if (window.scrollY > 500) {
-                backToTopButton.classList.add('show');
-            } else {
-                backToTopButton.classList.remove('show');
-            }
-        }, { passive: true });
 
         function mascaraTelefone(input) {
             let v = input.value.replace(/\D/g, '');
